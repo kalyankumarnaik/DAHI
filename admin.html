@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin Operations Dashboard — Kumbha Dahi</title>
   <link rel="stylesheet" href="dashboards.css" />
+  <link rel="stylesheet" href="print.css" media="print" />
 </head>
 <body id="adminDashboard">
   <header class="dash-header">
@@ -78,6 +79,18 @@
         <span class="order-meta-line" id="slotSplitSummary">6:00 AM: 0 orders · 7:30 AM: 0 orders</span>
       </div>
       <div class="batch-grid" id="adminBatchGrid"></div>
+    </section>
+
+    <!-- Dawn Rider Route-Sheet by Pincode -->
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Dawn Dispatch Routing</p>
+          <h2>Rider Route-Sheet by Pincode</h2>
+        </div>
+        <button type="button" class="btn-secondary" id="printRouteBtn">Print Route Sheet</button>
+      </div>
+      <div class="batch-grid" id="adminRouteGrid"></div>
     </section>
 
     <!-- Full Order Management Table -->

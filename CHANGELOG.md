@@ -2,6 +2,13 @@
 
 All notable changes to the **Kumbha Dahi** web platform are documented in this file.
 
+## [1.3.0] - 2026-12-07
+### Added
+- **Separate Customer & Admin Login Pages (`customer-login.html`, `admin-login.html`, `auth.js`):** Isolated customer & operator sessions, SMS OTP quick-login simulation, password strength meter, forgot/reset password flow, remember mobile toggle, admin shift selector, multi-operator accounts, 3-attempt 15s lockout timer, and sign-in audit log.
+- **Environment Config System (`.env.example`, `env.config.js`, `scripts/sync-env.mjs`):** Configurable delivery fees, promo rules, pot-return credits, and lockout limits synced via `npm run env:sync`.
+- **Operations & Print Upgrades (`print.css`, `admin.html`, `customer.html`, `dashboards.js`):** Printable receipts and route sheets, Dawn Rider Route-Sheet grouped by pincode, and Daily Ritual Pause/Resume + Skip +1 Day controls.
+- **Submission & Governance Files:** `.editorconfig`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, and `.github/ISSUE_TEMPLATE/*`.
+
 ## [1.2.0] - 2026-12-07
 ### Added
 - **Customer Dashboard (`customer.html`):** Live 5-stage fermentation/delivery tracker, pot-return credit tracking (₹15/pot), search & status filters, receipt modal, one-click reorder, cancellation, and persistent dawn delivery profile.

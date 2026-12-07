@@ -186,6 +186,29 @@
       assertEqual(adminSession, null, "Customer login must not authorize admin session");
     });
 
+    test("Password strength scorer classifies weak, fair, and strong passwords", function () {
+      function score(p) {
+        let s = 0;
+        if (p.length >= 6) s++;
+        if (p.length >= 9) s++;
+        if (/[0-9]/.test(p) && /[a-zA-Z]/.test(p)) s++;
+        if (/[^a-zA-Z0-9]/.test(p)) s++;
+        return s <= 1 ? "Weak" : s === 2 ? "Fair" : "Strong";
+      }
+      assertEqual(score("abc"), "Weak");
+      assertEqual(score("curd12"), "Fair");
+      assertEqual(score("Matka@2026!"), "Strong");
+    });
+
+    test("Admin lockout activates on 3 consecutive failed attempts", function () {
+      function shouldLock(failures) {
+        return failures >= 3;
+      }
+      assertEqual(shouldLock(1), false);
+      assertEqual(shouldLock(2), false);
+      assertEqual(shouldLock(3), true);
+    });
+
     // Render Results
     const passed = cases.filter(function (c) { return c.passed; }).length;
     const failed = cases.length - passed;

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matka Dahi Recipes &amp; Pairings — Kumbha Dahi</title>
+  <link rel="stylesheet" href="dashboards.css" />
+  <link rel="stylesheet" href="extras.css" />
+</head>
+<body>
+  <header class="dash-header">
+    <div class="dash-header-inner">
+      <a href="index.html" class="brand-link">
+        <svg viewBox="0 0 40 40" width="32" height="32" fill="none" aria-hidden="true">
+          <circle cx="20" cy="20" r="18.5" fill="#FAF6EE" stroke="#B85636" stroke-width="1.6"/>
+          <path d="M12.5 19.5C12.5 25 15.8 29.5 20 29.5C24.2 29.5 27.5 25 27.5 19.5C27.5 16.8 25.6 15.2 24.5 14H15.5C14.4 15.2 12.5 16.8 12.5 19.5Z" fill="#B85636"/>
+          <ellipse cx="20" cy="14" rx="5.2" ry="1.8" fill="#FFFDF9" stroke="#1C1917" stroke-width="1.2"/>
+          <circle cx="20" cy="10.5" r="2.2" fill="#38A8E0"/>
+        </svg>
+        <span>
+          <strong>Kumbha Dahi</strong>
+          <small>Kitchen Recipes</small>
+        </span>
+      </a>
+      <nav class="dash-nav">
+        <a href="index.html" class="nav-pill">Storefront</a>
+        <a href="recipes.html" class="nav-pill active">Recipes</a>
+        <a href="quality.html" class="nav-pill">Batch Lab</a>
+        <a href="gifting.html" class="nav-pill">Gifting</a>
+        <a href="customer-login.html" class="nav-pill">Customer Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="dash-main">
+    <div class="extras-hero">
+      <div>
+        <p class="eyebrow">Cultured Table Journal</p>
+        <h1>Recipes Made for Clay-Set Curd</h1>
+        <p class="extras-sub">Scale ingredients dynamically for 1, 2, or 4 servings and add the matching Kumbha Dahi matka straight to your morning basket.</p>
+      </div>
+      <div class="scaler-bar" role="group" aria-label="Scale recipe servings">
+        <button type="button" class="scale-btn active" data-scale="1">1× Serving</button>
+        <button type="button" class="scale-btn" data-scale="2">2× Servings</button>
+        <button type="button" class="scale-btn" data-scale="4">4× Feast</button>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <input type="search" class="search-input" id="recipeSearchInput" placeholder="Search lassi, chaas, raita, saffron..." />
+      <div class="filter-tabs" id="recipeCategoryTabs">
+        <button type="button" class="tab-btn active" data-cat="all">All</button>
+        <button type="button" class="tab-btn" data-cat="Drinks">Drinks</button>
+        <button type="button" class="tab-btn" data-cat="Desserts">Desserts</button>
+        <button type="button" class="tab-btn" data-cat="Savory Sides">Savory Sides</button>
+      </div>
+    </div>
+
+    <section class="recipe-grid" id="recipesGrid"></section>
+  </main>
+
+  <div class="toast" id="dashToast" hidden></div>
+  <script defer src="env.config.js"></script>
+  <script defer src="recipes.js"></script>
+</body>
+</html>

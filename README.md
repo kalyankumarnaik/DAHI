@@ -40,16 +40,23 @@ A complete, zero-dependency static web application featuring a **10-clip scroll-
 ```text
 curd/
 ├── index.html                    # Scroll-driven storefront & checkout experience
+├── recipes.html                  # Cultured table recipes with servings scaler
+├── quality.html                  # Batch Lab thermal cooling curve & certificate lookup
+├── gifting.html                  # Bulk & festive matka gifting quote configurator
 ├── customer-login.html           # Dedicated Customer sign-in & registration page
 ├── customer.html                 # Customer tracking, pot credits & delivery profile
 ├── admin-login.html              # Dedicated Admin & kitchen ops login page
 ├── admin.html                    # Admin kitchen prep, dispatch & CSV ops dashboard
 ├── styles.css                    # Storefront & checkout responsive theme
 ├── dashboards.css                # Shared Login, Customer & Admin dashboard styles
+├── extras.css                    # Shared styling for Recipes, Batch Lab & Gifting
 ├── print.css                     # Clean print stylesheet for receipts & route sheets
 ├── env.config.js                 # Browser runtime environment config (window.KUMBHA_ENV)
 ├── .env.example                  # Environment variable template
 ├── app.js                        # 60fps Canvas story renderer & storefront logic
+├── recipes.js                    # Recipe filter, scaling & basket integration
+├── quality.js                    # Canvas thermal/pH chart & batch certificate lookup
+├── gifting.js                    # Gift hamper tier pricing & quote storage
 ├── auth.js                       # Customer & Admin login, OTP, reset, lockout & audit log
 ├── dashboards.js                 # Customer & Admin dashboard state + cross-tab sync
 ├── tests.html                    # Browser-based QA & unit verification suite

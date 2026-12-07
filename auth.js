@@ -470,16 +470,20 @@
         return item.email === email && item.passcode === passcode;
       });
 
+      const ENV = window.KUMBHA_ENV || {};
+      const maxAttempts = typeof ENV.ADMIN_LOCKOUT_MAX_ATTEMPTS === "number" ? ENV.ADMIN_LOCKOUT_MAX_ATTEMPTS : 3;
+      const lockDurationMs = typeof ENV.ADMIN_LOCKOUT_DURATION_MS === "number" ? ENV.ADMIN_LOCKOUT_DURATION_MS : 15000;
+
       if (!op) {
         const lock = getStorage(ADMIN_LOCK_KEY, { failures: 0, lockedUntil: 0 });
         const failures = (lock.failures || 0) + 1;
         recordAudit(email, shift, "Failed attempt #" + failures);
-        if (failures >= 3) {
-          setStorage(ADMIN_LOCK_KEY, { failures: failures, lockedUntil: Date.now() + 15000 });
+        if (failures >= maxAttempts) {
+          setStorage(ADMIN_LOCK_KEY, { failures: failures, lockedUntil: Date.now() + lockDurationMs });
           syncLockoutState();
         } else {
           setStorage(ADMIN_LOCK_KEY, { failures: failures, lockedUntil: 0 });
-          errEl.textContent = "Invalid operator email or passcode (" + (3 - failures) + " attempt(s) left).";
+          errEl.textContent = "Invalid operator email or passcode (" + (maxAttempts - failures) + " attempt(s) left).";
         }
         return;
       }

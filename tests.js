@@ -209,6 +209,15 @@
       assertEqual(shouldLock(3), true);
     });
 
+    test("Runtime environment config (window.KUMBHA_ENV) loads expected defaults", function () {
+      const env = window.KUMBHA_ENV || {};
+      assertEqual(env.APP_NAME, "Kumbha Dahi");
+      assertEqual(env.DELIVERY_FEE, 30);
+      assertEqual(env.FREE_DELIVERY_THRESHOLD, 299);
+      assertEqual(env.POT_RETURN_CREDIT, 15);
+      assertEqual(env.ADMIN_LOCKOUT_MAX_ATTEMPTS, 3);
+    });
+
     // Render Results
     const passed = cases.filter(function (c) { return c.passed; }).length;
     const failed = cases.length - passed;

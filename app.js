@@ -1458,19 +1458,26 @@
   });
 
   function calculateTotals() {
+    const ENV = window.KUMBHA_ENV || {};
+    const dahi10Rate = typeof ENV.PROMO_DAHI10_RATE === "number" ? ENV.PROMO_DAHI10_RATE : 0.1;
+    const matka50Amount = typeof ENV.PROMO_MATKA50_AMOUNT === "number" ? ENV.PROMO_MATKA50_AMOUNT : 50;
+    const matka50Min = typeof ENV.PROMO_MATKA50_MIN === "number" ? ENV.PROMO_MATKA50_MIN : 250;
+    const freeThreshold = typeof ENV.FREE_DELIVERY_THRESHOLD === "number" ? ENV.FREE_DELIVERY_THRESHOLD : 299;
+    const baseDeliveryFee = typeof ENV.DELIVERY_FEE === "number" ? ENV.DELIVERY_FEE : 30;
+
     const subtotal = state.basket.reduce(function (sum, item) {
       return sum + item.price * item.qty;
     }, 0);
 
     let discount = 0;
     if (state.promoCode === "DAHI10" && subtotal > 0) {
-      discount = Math.round(subtotal * 0.1);
-    } else if (state.promoCode === "MATKA50" && subtotal >= 250) {
-      discount = 50;
+      discount = Math.round(subtotal * dahi10Rate);
+    } else if (state.promoCode === "MATKA50" && subtotal >= matka50Min) {
+      discount = matka50Amount;
     }
 
     const afterDiscount = Math.max(0, subtotal - discount);
-    const delivery = subtotal === 0 ? 0 : afterDiscount >= 299 ? 0 : 30;
+    const delivery = subtotal === 0 ? 0 : afterDiscount >= freeThreshold ? 0 : baseDeliveryFee;
     return {
       subtotal: subtotal,
       discount: discount,

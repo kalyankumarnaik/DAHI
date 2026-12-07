@@ -376,9 +376,12 @@
           return sum + o.total;
         }, 0);
 
+      const potCreditUnit = (window.KUMBHA_ENV && typeof window.KUMBHA_ENV.POT_RETURN_CREDIT === "number")
+        ? window.KUMBHA_ENV.POT_RETURN_CREDIT
+        : 15;
       activeCountEl.textContent = String(activeOrders.length);
       totalCountEl.textContent = String(orders.length);
-      creditsEl.textContent = "₹" + returnedCount * 15;
+      creditsEl.textContent = "₹" + returnedCount * potCreditUnit;
       spentEl.textContent = "₹" + totalSpent;
 
       // Update Live Pipeline Tracker

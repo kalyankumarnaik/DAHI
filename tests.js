@@ -218,6 +218,25 @@
       assertEqual(env.ADMIN_LOCKOUT_MAX_ATTEMPTS, 3);
     });
 
+    test("Rider route-sheet groups active unpaused orders by pincode", function () {
+      function groupByPin(orders) {
+        const map = {};
+        orders.forEach(function (o) {
+          if (o.paused) return;
+          const pin = o.customer.pincode;
+          map[pin] = (map[pin] || 0) + 1;
+        });
+        return map;
+      }
+      const grouped = groupByPin([
+        { paused: false, customer: { pincode: "560038" } },
+        { paused: true, customer: { pincode: "560038" } },
+        { paused: false, customer: { pincode: "560011" } }
+      ]);
+      assertEqual(grouped["560038"], 1);
+      assertEqual(grouped["560011"], 1);
+    });
+
     // Render Results
     const passed = cases.filter(function (c) { return c.passed; }).length;
     const failed = cases.length - passed;

@@ -348,6 +348,19 @@
       totalRow.appendChild(totalVal);
       receiptBody.appendChild(totalRow);
 
+      const printRow = document.createElement("div");
+      printRow.style.marginTop = "1rem";
+      printRow.style.textAlign = "right";
+      const printBtn = document.createElement("button");
+      printBtn.type = "button";
+      printBtn.className = "btn-secondary";
+      printBtn.textContent = "Print Receipt";
+      printBtn.addEventListener("click", function () {
+        window.print();
+      });
+      printRow.appendChild(printBtn);
+      receiptBody.appendChild(printRow);
+
       backdrop.hidden = false;
       receiptModal.hidden = false;
     }
@@ -506,6 +519,49 @@
           actions.appendChild(returnBtn);
         }
 
+        const isDailyOrder = ord.items.some(function (i) {
+          return i.subtitle && i.subtitle.indexOf("Daily Morning") !== -1;
+        });
+
+        if (isActive(ord.status) && isDailyOrder) {
+          const pauseBtn = document.createElement("button");
+          pauseBtn.type = "button";
+          pauseBtn.className = "btn-secondary";
+          pauseBtn.textContent = ord.paused ? "Resume Ritual" : "Pause Ritual";
+          pauseBtn.addEventListener("click", function () {
+            const all = getOrders();
+            const target = all.find(function (x) { return x.id === ord.id; });
+            if (target) {
+              target.paused = !target.paused;
+              saveOrders(all);
+              render();
+              showToast(target.paused ? "Paused Daily Ritual " + ord.id : "Resumed Daily Ritual " + ord.id);
+            }
+          });
+          actions.appendChild(pauseBtn);
+
+          const skipBtn = document.createElement("button");
+          skipBtn.type = "button";
+          skipBtn.className = "btn-secondary";
+          skipBtn.textContent = "Skip +1 Day";
+          skipBtn.addEventListener("click", function () {
+            const all = getOrders();
+            const target = all.find(function (x) { return x.id === ord.id; });
+            if (target && target.deliveryDate) {
+              const dt = new Date(target.deliveryDate + "T00:00:00");
+              dt.setDate(dt.getDate() + 1);
+              const yyyy = dt.getFullYear();
+              const mm = String(dt.getMonth() + 1).padStart(2, "0");
+              const dd = String(dt.getDate()).padStart(2, "0");
+              target.deliveryDate = yyyy + "-" + mm + "-" + dd;
+              saveOrders(all);
+              render();
+              showToast("Shifted next drop to " + target.deliveryDate);
+            }
+          });
+          actions.appendChild(skipBtn);
+        }
+
         if (isActive(ord.status)) {
           const cancelBtn = document.createElement("button");
           cancelBtn.type = "button";
@@ -595,6 +651,14 @@
     const returnedPotsEl = document.getElementById("adminReturnedPots");
     const slotSplitSummary = document.getElementById("slotSplitSummary");
     const batchGrid = document.getElementById("adminBatchGrid");
+    const routeGrid = document.getElementById("adminRouteGrid");
+    const printRouteBtn = document.getElementById("printRouteBtn");
+
+    if (printRouteBtn) {
+      printRouteBtn.addEventListener("click", function () {
+        window.print();
+      });
+    }
 
     const searchInput = document.getElementById("adminSearchInput");
     const statusFilter = document.getElementById("adminStatusFilter");
@@ -832,6 +896,43 @@
           chip.appendChild(span);
           batchGrid.appendChild(chip);
         });
+      }
+
+      // Dawn Rider Route-Sheet Grouped by Pincode
+      if (routeGrid) {
+        const byPin = {};
+        activeOrders.forEach(function (ord) {
+          if (ord.paused) return;
+          const pin = (ord.customer && ord.customer.pincode) || "Unassigned";
+          if (!byPin[pin]) byPin[pin] = [];
+          byPin[pin].push(ord);
+        });
+        routeGrid.innerHTML = "";
+        const pins = Object.keys(byPin).sort();
+        if (pins.length === 0) {
+          const emptyRoute = document.createElement("div");
+          emptyRoute.className = "empty-state";
+          emptyRoute.style.gridColumn = "1 / -1";
+          emptyRoute.textContent = "No active unpaused deliveries scheduled for dawn dispatch.";
+          routeGrid.appendChild(emptyRoute);
+        } else {
+          pins.forEach(function (pin) {
+            const card = document.createElement("div");
+            card.className = "batch-chip";
+            const head = document.createElement("strong");
+            head.textContent = "Pincode " + pin + " (" + byPin[pin].length + " drop)";
+            card.appendChild(head);
+            byPin[pin].forEach(function (o) {
+              const line = document.createElement("div");
+              line.style.fontSize = "0.8rem";
+              line.style.marginTop = "0.35rem";
+              line.style.color = "#575049";
+              line.textContent = o.id + " · " + o.customer.name + " (" + o.customer.phone + ")";
+              card.appendChild(line);
+            });
+            routeGrid.appendChild(card);
+          });
+        }
       }
 
       // Filter Table

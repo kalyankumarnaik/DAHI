@@ -1,0 +1,187 @@
+.extras-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.extras-hero h1 {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+}
+
+.extras-sub {
+  margin: 0;
+  max-width: 620px;
+  color: var(--ink-muted);
+}
+
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.recipe-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.4rem;
+  border-radius: 18px;
+  background: var(--cream);
+  border: 1px solid var(--border);
+}
+
+.recipe-tag {
+  display: inline-block;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  background: #eef8fe;
+  color: var(--sky-blue-deep);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 0.65rem;
+}
+
+.recipe-card h3 {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+}
+
+.recipe-meta {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  margin-bottom: 0.85rem;
+}
+
+.ingredient-list {
+  margin: 0 0 1rem;
+  padding-left: 1.15rem;
+  font-size: 0.86rem;
+  color: var(--ink);
+}
+
+.ingredient-list li {
+  margin-bottom: 0.28rem;
+}
+
+.recipe-steps {
+  margin: 0 0 1.1rem;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.scaler-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem;
+  border-radius: 999px;
+  background: var(--paper-deep);
+  border: 1px solid var(--border);
+}
+
+.scale-btn {
+  border: none;
+  background: transparent;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.scale-btn.active {
+  background: var(--terracotta);
+  color: #fff;
+}
+
+/* Batch Quality Chart & Cert */
+.lab-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.chart-canvas {
+  width: 100%;
+  height: 290px;
+  display: block;
+  border-radius: 14px;
+  background: var(--paper);
+  border: 1px solid var(--border);
+}
+
+.cert-box {
+  padding: 1.25rem;
+  border-radius: 14px;
+  background: var(--paper);
+  border: 1px dashed var(--terracotta);
+  margin-top: 1rem;
+  font-size: 0.88rem;
+}
+
+/* Gift Builder */
+.gift-preview-card {
+  padding: 2rem;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #fffdf9, #f5ead8);
+  border: 2px solid var(--terracotta);
+  text-align: center;
+}
+
+.gift-ribbon {
+  display: inline-block;
+  padding: 0.3rem 1rem;
+  border-radius: 999px;
+  background: var(--terracotta);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.gift-note-preview {
+  margin: 1rem auto;
+  max-width: 340px;
+  padding: 1rem 1.2rem;
+  border-radius: 12px;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.96rem;
+}
+
+.tier-badges {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.65rem;
+}
+
+.tier-pill {
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: var(--paper-deep);
+  border: 1px solid var(--border);
+}
+
+@media (max-width: 960px) {
+  .recipe-grid,
+  .lab-grid {
+    grid-template-columns: 1fr;
+  }
+}

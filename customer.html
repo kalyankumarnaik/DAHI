@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Dashboard — Kumbha Dahi</title>
+  <link rel="stylesheet" href="dashboards.css" />
+</head>
+<body id="customerDashboard">
+  <header class="dash-header">
+    <div class="dash-header-inner">
+      <a href="index.html" class="brand-link">
+        <svg viewBox="0 0 40 40" width="32" height="32" fill="none" aria-hidden="true">
+          <circle cx="20" cy="20" r="18.5" fill="#FAF6EE" stroke="#B85636" stroke-width="1.6"/>
+          <path d="M12.5 19.5C12.5 25 15.8 29.5 20 29.5C24.2 29.5 27.5 25 27.5 19.5C27.5 16.8 25.6 15.2 24.5 14H15.5C14.4 15.2 12.5 16.8 12.5 19.5Z" fill="#B85636"/>
+          <ellipse cx="20" cy="14" rx="5.2" ry="1.8" fill="#FFFDF9" stroke="#1C1917" stroke-width="1.2"/>
+          <circle cx="20" cy="10.5" r="2.2" fill="#38A8E0"/>
+        </svg>
+        <span>
+          <strong>Kumbha Dahi</strong>
+          <small>Customer Portal</small>
+        </span>
+      </a>
+
+      <nav class="dash-nav" aria-label="Dashboard Navigation">
+        <a href="index.html" class="nav-pill">Storefront</a>
+        <a href="customer.html" class="nav-pill active">Customer Dashboard</a>
+        <a href="admin-login.html" class="nav-pill">Admin Ops</a>
+        <span class="session-pill" id="custSessionPill">Signed in</span>
+        <button type="button" class="btn-secondary" id="custSignOutBtn">Sign Out</button>
+        <a href="index.html#order" class="btn-primary">+ Order Fresh Matka</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="dash-main">
+    <div class="dash-hero">
+      <div>
+        <p class="eyebrow">Morning Batch Tracker &amp; Clay Credits</p>
+        <h1 id="customerGreeting">Welcome back to your Morning Ritual</h1>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="btn-secondary" id="seedDemoOrdersBtn">Load Sample Orders</button>
+      </div>
+    </div>
+
+    <!-- Customer KPIs -->
+    <section class="kpi-grid" aria-label="Customer Summary">
+      <div class="kpi-card">
+        <span class="kpi-label">Active Reservations</span>
+        <strong class="kpi-value" id="custActiveCount">0</strong>
+        <span class="kpi-sub">Setting or en route</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Total Orders</span>
+        <strong class="kpi-value" id="custTotalCount">0</strong>
+        <span class="kpi-sub">All morning batches</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Clay Pot Return Credits</span>
+        <strong class="kpi-value" id="custCredits">₹0</strong>
+        <span class="kpi-sub">₹15 per returned matka</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Total Spent</span>
+        <strong class="kpi-value" id="custTotalSpent">₹0</strong>
+        <span class="kpi-sub">Includes dawn delivery</span>
+      </div>
+    </section>
+
+    <!-- Live Latest Batch Tracker -->
+    <section class="panel" id="liveTrackerPanel">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Live Fermentation &amp; Delivery Status</p>
+          <h2 id="trackerOrderTitle">No Active Batch Yet</h2>
+        </div>
+        <span class="status-badge" id="trackerStatusBadge">Waiting for Order</span>
+      </div>
+      <p class="order-meta-line" id="trackerOrderMeta">Place an order on the storefront or load sample orders to follow the overnight terracotta fermentation live.</p>
+      <div class="pipeline" id="customerPipeline">
+        <div class="pipe-step" data-step="0"><span>1</span><strong>Order Logged</strong><small>Batch reserved</small></div>
+        <div class="pipe-step" data-step="1"><span>2</span><strong>Clay Fired</strong><small>Matka prepped</small></div>
+        <div class="pipe-step" data-step="2"><span>3</span><strong>10 PM Set</strong><small>Overnight curd</small></div>
+        <div class="pipe-step" data-step="3"><span>4</span><strong>Dawn Drop</strong><small>Rider en route</small></div>
+        <div class="pipe-step" data-step="4"><span>5</span><strong>Delivered</strong><small>At your door</small></div>
+      </div>
+    </section>
+
+    <!-- Orders & Saved Profile -->
+    <div class="two-col-grid">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Your Orders</h2>
+        </div>
+        <div class="toolbar">
+          <input type="search" class="search-input" id="custSearchInput" placeholder="Search by Order ID, item, or address..." />
+          <div class="filter-tabs" id="custFilterTabs">
+            <button type="button" class="tab-btn active" data-filter="all">All</button>
+            <button type="button" class="tab-btn" data-filter="active">Active</button>
+            <button type="button" class="tab-btn" data-filter="delivered">Delivered</button>
+            <button type="button" class="tab-btn" data-filter="cancelled">Cancelled</button>
+          </div>
+        </div>
+        <div class="cards-stack" id="customerOrdersContainer"></div>
+      </section>
+
+      <aside class="panel">
+        <div class="panel-head">
+          <h2>Saved Dawn Delivery Profile</h2>
+        </div>
+        <p class="order-meta-line">Saved details automatically prefill checkout on the storefront.</p>
+        <form id="customerProfileForm" class="profile-form">
+          <div class="field">
+            <label for="profName">Full Name</label>
+            <input type="text" id="profName" placeholder="e.g. Ananya Rao" />
+          </div>
+          <div class="field">
+            <label for="profPhone">Mobile Number</label>
+            <input type="tel" id="profPhone" maxlength="10" placeholder="10-digit mobile" />
+          </div>
+          <div class="field">
+            <label for="profAddress">Default Street / Flat Address</label>
+            <input type="text" id="profAddress" placeholder="House No., Street, Landmark" />
+          </div>
+          <div class="field">
+            <label for="profPincode">Pincode</label>
+            <input type="text" id="profPincode" maxlength="6" placeholder="6-digit pincode" />
+          </div>
+          <div class="field">
+            <label for="profNotes">Doorstep Bag Instructions</label>
+            <input type="text" id="profNotes" placeholder="Leave inside cotton milk bag" />
+          </div>
+          <button type="submit" class="btn-primary">Save Delivery Profile</button>
+        </form>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Receipt Modal -->
+  <div class="modal-backdrop" id="dashBackdrop" hidden></div>
+  <section class="modal-dialog" id="receiptModal" role="dialog" aria-modal="true" hidden>
+    <div class="modal-head">
+      <h3 id="receiptTitle">Order Receipt</h3>
+      <button type="button" class="icon-close" id="closeReceiptBtn" aria-label="Close">✕</button>
+    </div>
+    <div id="receiptBody"></div>
+  </section>
+
+  <div class="toast" id="dashToast" hidden></div>
+  <script defer src="dashboards.js"></script>
+</body>
+</html>

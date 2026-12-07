@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Sign In — Kumbha Dahi</title>
+  <link rel="stylesheet" href="dashboards.css" />
+</head>
+<body id="customerLoginPage" class="auth-body">
+  <header class="dash-header">
+    <div class="dash-header-inner">
+      <a href="index.html" class="brand-link">
+        <svg viewBox="0 0 40 40" width="32" height="32" fill="none" aria-hidden="true">
+          <circle cx="20" cy="20" r="18.5" fill="#FAF6EE" stroke="#B85636" stroke-width="1.6"/>
+          <path d="M12.5 19.5C12.5 25 15.8 29.5 20 29.5C24.2 29.5 27.5 25 27.5 19.5C27.5 16.8 25.6 15.2 24.5 14H15.5C14.4 15.2 12.5 16.8 12.5 19.5Z" fill="#B85636"/>
+          <ellipse cx="20" cy="14" rx="5.2" ry="1.8" fill="#FFFDF9" stroke="#1C1917" stroke-width="1.2"/>
+          <circle cx="20" cy="10.5" r="2.2" fill="#38A8E0"/>
+        </svg>
+        <span>
+          <strong>Kumbha Dahi</strong>
+          <small>Customer Sign In</small>
+        </span>
+      </a>
+      <nav class="dash-nav">
+        <a href="index.html" class="nav-pill">Back to Storefront</a>
+        <a href="admin-login.html" class="nav-pill">Admin Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="auth-shell">
+    <section class="auth-card" aria-labelledby="custLoginTitle">
+      <span class="auth-role-badge">Customer Portal</span>
+      <h1 id="custLoginTitle">Track your morning matka</h1>
+      <p class="auth-sub">Sign in with your mobile number to follow overnight fermentation, claim ₹15 pot credits, and reorder batches.</p>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" id="tabSignInBtn" role="tab" aria-selected="true">Sign In</button>
+        <button type="button" class="auth-tab" id="tabRegisterBtn" role="tab" aria-selected="false">Create Account</button>
+      </div>
+
+      <!-- Customer Sign In Form -->
+      <form id="customerSignInForm" class="auth-form" novalidate>
+        <div class="field">
+          <label for="custLoginPhone">Mobile Number</label>
+          <input type="tel" id="custLoginPhone" maxlength="10" required placeholder="10-digit mobile number" />
+        </div>
+        <div class="field">
+          <label for="custLoginPass">Password</label>
+          <input type="password" id="custLoginPass" required placeholder="Enter your password" />
+        </div>
+        <p class="auth-error" id="custSignInError" role="alert"></p>
+        <button type="submit" class="btn-primary">Sign In to Customer Dashboard →</button>
+      </form>
+
+      <!-- Customer Registration Form -->
+      <form id="customerRegisterForm" class="auth-form" novalidate hidden>
+        <div class="field">
+          <label for="regName">Full Name</label>
+          <input type="text" id="regName" required placeholder="e.g. Ananya Rao" />
+        </div>
+        <div class="field">
+          <label for="regPhone">Mobile Number</label>
+          <input type="tel" id="regPhone" maxlength="10" required placeholder="10-digit mobile number" />
+        </div>
+        <div class="field">
+          <label for="regAddress">Delivery Address (Optional)</label>
+          <input type="text" id="regAddress" placeholder="Flat / Street / Landmark" />
+        </div>
+        <div class="field">
+          <label for="regPincode">Pincode (Optional)</label>
+          <input type="text" id="regPincode" maxlength="6" placeholder="6-digit pincode" />
+        </div>
+        <div class="field">
+          <label for="regPass">Create Password (min 4 chars)</label>
+          <input type="password" id="regPass" required placeholder="Choose a password" />
+        </div>
+        <p class="auth-error" id="custRegError" role="alert"></p>
+        <button type="submit" class="btn-primary">Create Account &amp; Continue →</button>
+      </form>
+
+      <div class="auth-demo-box">
+        <div>
+          <strong>Demo Customer</strong><br />
+          Mobile: <code>9845012345</code> · Pass: <code>curd1234</code>
+        </div>
+        <button type="button" class="btn-secondary" id="fillDemoCustomerBtn">Fill Demo</button>
+      </div>
+
+      <div class="auth-switch-foot">
+        <span>Dairy kitchen or dispatch team?</span>
+        <a href="admin-login.html">Go to Admin Login →</a>
+      </div>
+    </section>
+  </main>
+
+  <script defer src="auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Operations Dashboard — Kumbha Dahi</title>
+  <link rel="stylesheet" href="dashboards.css" />
+</head>
+<body id="adminDashboard">
+  <header class="dash-header">
+    <div class="dash-header-inner">
+      <a href="index.html" class="brand-link">
+        <svg viewBox="0 0 40 40" width="32" height="32" fill="none" aria-hidden="true">
+          <circle cx="20" cy="20" r="18.5" fill="#FAF6EE" stroke="#B85636" stroke-width="1.6"/>
+          <path d="M12.5 19.5C12.5 25 15.8 29.5 20 29.5C24.2 29.5 27.5 25 27.5 19.5C27.5 16.8 25.6 15.2 24.5 14H15.5C14.4 15.2 12.5 16.8 12.5 19.5Z" fill="#B85636"/>
+          <ellipse cx="20" cy="14" rx="5.2" ry="1.8" fill="#FFFDF9" stroke="#1C1917" stroke-width="1.2"/>
+          <circle cx="20" cy="10.5" r="2.2" fill="#38A8E0"/>
+        </svg>
+        <span>
+          <strong>Kumbha Dahi</strong>
+          <small>Admin Kitchen &amp; Dispatch Ops</small>
+        </span>
+      </a>
+
+      <nav class="dash-nav" aria-label="Admin Navigation">
+        <a href="index.html" class="nav-pill">Storefront</a>
+        <a href="customer-login.html" class="nav-pill">Customer View</a>
+        <a href="admin.html" class="nav-pill active">Admin Ops</a>
+        <span class="session-pill" id="adminSessionPill">Operator</span>
+        <button type="button" class="btn-secondary" id="adminSignOutBtn">Sign Out</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="dash-main">
+    <div class="dash-hero">
+      <div>
+        <p class="eyebrow">Dairy Batch Control · Real-Time Sync</p>
+        <h1>Orders &amp; Nightly Fermentation Queue</h1>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="btn-secondary" id="adminSeedBtn">Load Sample Orders</button>
+        <button type="button" class="btn-primary" id="exportCsvBtn">Export Orders CSV</button>
+      </div>
+    </div>
+
+    <!-- Admin KPIs -->
+    <section class="kpi-grid" aria-label="Operations Metrics">
+      <div class="kpi-card">
+        <span class="kpi-label">Gross Revenue (Excl. Cancelled)</span>
+        <strong class="kpi-value" id="adminRevenue">₹0</strong>
+        <span class="kpi-sub" id="adminPaidSplit">0 paid · 0 COD</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Active Orders in Queue</span>
+        <strong class="kpi-value" id="adminActiveOrders">0</strong>
+        <span class="kpi-sub">Needs firing, culturing, or drop</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Units to Prepare</span>
+        <strong class="kpi-value" id="adminTotalUnits">0</strong>
+        <span class="kpi-sub">Across active batches</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Delivered Batches</span>
+        <strong class="kpi-value" id="adminDeliveredCount">0</strong>
+        <span class="kpi-sub" id="adminReturnedPots">0 clay pots returned</span>
+      </div>
+    </section>
+
+    <!-- Kitchen Batch Summary -->
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">10:00 PM Kitchen Prep</p>
+          <h2>Active Pot &amp; Milk Aggregation</h2>
+        </div>
+        <span class="order-meta-line" id="slotSplitSummary">6:00 AM: 0 orders · 7:30 AM: 0 orders</span>
+      </div>
+      <div class="batch-grid" id="adminBatchGrid"></div>
+    </section>
+
+    <!-- Full Order Management Table -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Manage Customer Orders</h2>
+      </div>
+
+      <div class="toolbar">
+        <input type="search" class="search-input" id="adminSearchInput" placeholder="Search ID, customer, phone, or pincode..." />
+        <div class="hero-actions">
+          <select class="filter-select" id="adminStatusFilter" aria-label="Filter by status">
+            <option value="all">All Statuses</option>
+            <option value="Scheduled for 10:00 PM Clay Set">Scheduled for 10:00 PM Clay Set</option>
+            <option value="Clay Fired & Filled">Clay Fired &amp; Filled</option>
+            <option value="Culturing Overnight">Culturing Overnight</option>
+            <option value="Out for Dawn Delivery">Out for Dawn Delivery</option>
+            <option value="Delivered">Delivered</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+          <select class="filter-select" id="adminSlotFilter" aria-label="Filter by drop window">
+            <option value="all">All Drop Windows</option>
+            <option value="6:00 AM">6:00 AM Drop</option>
+            <option value="7:30 AM">7:30 AM Drop</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="bulk-bar" id="adminBulkBar" hidden>
+        <strong id="bulkSelectedCount">0 selected</strong>
+        <select class="filter-select" id="bulkStatusSelect" aria-label="Bulk status update">
+          <option value="Clay Fired & Filled">Set: Clay Fired &amp; Filled</option>
+          <option value="Culturing Overnight">Set: Culturing Overnight</option>
+          <option value="Out for Dawn Delivery">Set: Out for Dawn Delivery</option>
+          <option value="Delivered">Set: Delivered</option>
+          <option value="Cancelled">Set: Cancelled</option>
+        </select>
+        <button type="button" class="btn-primary" id="applyBulkBtn">Update Selected</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th><input type="checkbox" id="selectAllCheckbox" aria-label="Select all visible orders" /></th>
+              <th>Order ID &amp; Date</th>
+              <th>Customer</th>
+              <th>Items</th>
+              <th>Amount &amp; Pay</th>
+              <th>Batch Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adminOrdersBody"></tbody>
+        </table>
+      </div>
+      <div class="empty-state" id="adminEmptyState" hidden>No matching orders found. Place an order on the storefront or click "Load Sample Orders".</div>
+    </section>
+  </main>
+
+  <!-- Order Inspector Modal -->
+  <div class="modal-backdrop" id="dashBackdrop" hidden></div>
+  <section class="modal-dialog" id="inspectorModal" role="dialog" aria-modal="true" hidden>
+    <div class="modal-head">
+      <h3 id="inspectorTitle">Order Details</h3>
+      <button type="button" class="icon-close" id="closeInspectorBtn" aria-label="Close">✕</button>
+    </div>
+    <div id="inspectorBody"></div>
+  </section>
+
+  <div class="toast" id="dashToast" hidden></div>
+  <script defer src="dashboards.js"></script>
+</body>
+</html>

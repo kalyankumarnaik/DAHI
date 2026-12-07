@@ -1,0 +1,96 @@
+# Kumbha Dahi — Slow-Set Artisanal Matka Curd Platform
+
+A complete, zero-dependency static web application featuring a **10-clip scroll-driven brand story**, an **end-to-end orderable storefront**, a **Customer Portal Dashboard**, and an **Admin Kitchen & Dispatch Operations Dashboard**.
+
+---
+
+## Key Features
+
+### 1. Scroll-Driven Interactive Story (`index.html`, `app.js`)
+- **10-Clip Visual Narrative across 4 Sections:**
+  - **Section 1 (Hero):** Glossy sky-blue paint drips over off-white cotton paper (`#FAF6EE`) with black-ink Indian village sketches (hut, banyan tree, cow, stone well, haystack, milk cans); a handmade terracotta matka rolls to center and a glass mug pours fresh milk.
+  - **Section 2 (Setting the Curd):** Smooth crane camera transition to top-down view surrounded by ink grass sketches; a stainless-steel spoon dips a scoop of starter curd into the milk.
+  - **Section 3 (Stirred & Left Overnight):** Sky-blue paint floods the canvas, circular stirring swirls appear, and an **overnight transformation** renders a moon-to-sunrise sky, night tint, and a minimalist clock directly on the curd surface (`10:00 PM` → `6:00 AM`).
+  - **Section 4 (Packed & Ready):** A matching clay lid settles onto the pot, the camera swings down to a 3/4 product shot as blue paint washes back to corner-sketched paper, and the round **Kumbha Dahi** brand sticker flips onto the pot belly.
+- **Hands-Free Auto-Play & Chapter Scrubber:** Jump to any story beat or toggle Auto-Play at any time.
+
+### 2. End-to-End Orderable Storefront (`index.html#order`)
+- **Matka Configurator:** Choose pot size (`250g` ₹110, `500g` ₹195, `1kg` ₹360), milk profile (`Classic A2`, `Malai-Rich`, `Light Set`), subscription cadence (`Single Morning` or `Daily Ritual · 10% Off`), sunrise delivery window (`6:00 AM` / `7:30 AM`), and quantity (`1–12`).
+- **Morning Table Pairings:** One-click add-ons (*Hand-Carved Neem Spoon*, *Jeera-Mint Matka Chaas*, *Forest Wildflower Honey*, *Reusable Terracotta Lid*).
+- **Persistent Basket & Promo Engine:** Quantity steppers, automatic ₹299+ free delivery threshold, and promo codes (`DAHI10` for 10% off, `MATKA50` for ₹50 off ₹250+).
+- **Validated Checkout & Receipt Tracker:** Validates customer name, 10-digit phone, address, 6-digit pincode, local delivery date, and payment option (`UPI Instant`, `Pay at Doorstep`, `Card`), generating a unique Order ID (`KD-YYYY-XXXX`).
+
+### 3. Customer Dashboard (`customer.html`)
+- Live 5-stage fermentation & delivery tracker (`Order Logged` → `Clay Fired` → `10 PM Set` → `Dawn Drop` → `Delivered`).
+- KPI cards for active reservations, total orders, ₹15-per-pot clay return credits, and total spend.
+- Search & status filters (`All`, `Active`, `Delivered`, `Cancelled`), itemized receipts, 1-click batch reordering, pot return logging, cancellation, and saved delivery profile auto-prefill.
+
+### 4. Admin Operations Dashboard (`admin.html`)
+- Gross revenue, paid vs. doorstep split, active queue count, total units, and returned clay pots.
+- **Nightly Kitchen Aggregation:** Automatically groups active orders by pot/pairing counts and `6:00 AM` vs `7:30 AM` drop splits.
+- Search, multi-filter table, inline status updates, bulk status actions, Order Inspector modal (payment status + kitchen/rider notes + delete), and **CSV export** (`kumbha-dahi-orders.csv`).
+- Cross-tab live sync via `localStorage` and `storage` events.
+
+---
+
+## Project Structure
+
+```text
+curd/
+├── index.html                    # Scroll-driven storefront & checkout experience
+├── customer-login.html           # Dedicated Customer sign-in & registration page
+├── customer.html                 # Customer tracking, pot credits & delivery profile
+├── admin-login.html              # Dedicated Admin & kitchen ops login page
+├── admin.html                    # Admin kitchen prep, dispatch & CSV ops dashboard
+├── styles.css                    # Storefront & checkout responsive theme
+├── dashboards.css                # Shared Login, Customer & Admin dashboard styles
+├── app.js                        # 60fps Canvas story renderer & storefront logic
+├── auth.js                       # Customer & Admin login, registration & session routing
+├── dashboards.js                 # Customer & Admin dashboard state + cross-tab sync
+├── tests.html                    # Browser-based QA & unit verification suite
+├── tests.js                      # Assertions for pricing, promos, storage & CSV
+├── manifest.webmanifest          # Web app manifest
+├── robots.txt                    # Search crawler rules
+├── sitemap.xml                   # Sitemap for storefront & portals
+├── package.json                  # Project metadata & static server scripts
+├── CHANGELOG.md                  # Versioned release notes
+├── CONTRIBUTING.md               # Branching & manual pull request workflow
+├── LICENSE                       # MIT License
+├── .gitignore                    # Standard OS, editor & build ignores
+├── .github/
+│   └── PULL_REQUEST_TEMPLATE.md  # Structured PR review checklist
+└── docs/
+    ├── ARCHITECTURE.md           # State schemas, scroll timeline & sync flow
+    └── CLIENT_HANDOFF.md         # Client delivery notes, QA & deployment guide
+```
+
+---
+
+## Quick Start
+
+No build step or `npm install` is required.
+
+### Option A: Direct Browser Open
+Open [index.html](index.html) directly in Chrome, Edge, or Firefox.
+
+### Option B: Local HTTP Server
+```bash
+# Python 3
+python -m http.server 8000
+
+# or Node.js
+npx serve .
+```
+Then visit:
+- Storefront: `http://localhost:8000/index.html`
+- Customer Login & Dashboard: `http://localhost:8000/customer-login.html` (`9845012345` / `curd1234`)
+- Admin Login & Ops Dashboard: `http://localhost:8000/admin-login.html` (`admin@kumbhadahi.in` / `matka@2026`)
+- QA Test Suite: `http://localhost:8000/tests.html`
+
+---
+
+## Promo Codes & Testing Tips
+- **`DAHI10`** — 10% off any basket subtotal.
+- **`MATKA50`** — ₹50 off baskets with ₹250+ subtotal.
+- Click **Load Sample Orders** inside `customer.html` or `admin.html` to populate realistic multi-stage orders immediately.
+- Open `customer.html` and `admin.html` in two tabs side-by-side (served over `http://localhost`) to observe instant cross-tab status updates.

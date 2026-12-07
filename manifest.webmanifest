@@ -1,0 +1,9 @@
+{
+  "name": "Kumbha Dahi — Slow-Set Matka Curd",
+  "short_name": "Kumbha Dahi",
+  "description": "Artisanal slow-set clay pot curd with scroll-driven craft story, customer tracker, and operations dashboard.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF6EE",
+  "theme_color": "#B85636"
+}

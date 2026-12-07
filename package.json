@@ -1,0 +1,21 @@
+{
+  "name": "kumbha-dahi-web",
+  "version": "1.2.0",
+  "description": "Kumbha Dahi slow-set artisanal matka curd storefront, 10-clip scroll story, and Customer/Admin order dashboards.",
+  "private": true,
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "python -m http.server 8000",
+    "test:info": "echo Open tests.html in your browser to run the interactive QA suite"
+  },
+  "keywords": [
+    "matka-dahi",
+    "artisanal-curd",
+    "scroll-story",
+    "ecommerce",
+    "order-dashboard",
+    "html5-canvas"
+  ],
+  "author": "Kumbha Dahi Studio",
+  "license": "MIT"
+}

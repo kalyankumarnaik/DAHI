@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kumbha Dahi — Slow-Set Artisanal Matka Curd</title>
   <meta name="description" content="Kumbha Dahi: Fresh A2 milk cultured overnight in handmade terracotta matkas. Experience the scroll-driven story from village pour to morning curd." />
+  <meta name="theme-color" content="#B85636" />
+  <link rel="manifest" href="manifest.webmanifest" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -28,14 +30,18 @@
 
       <nav class="header-nav" aria-label="Primary Navigation">
         <a href="#story-stage">The Ritual</a>
-        <a href="#craft">Why Clay</a>
-        <a href="#order">Order Morning Batch</a>
+        <a href="#order">Order Batch</a>
+        <a href="customer-login.html">Customer Login</a>
+        <a href="admin-login.html">Admin Login</a>
       </nav>
 
       <div class="header-actions">
         <button type="button" class="btn-autoplay" id="autoPlayBtn" aria-pressed="false">
           <span class="play-icon" aria-hidden="true">▶</span>
           <span class="play-label">Auto-Play Story</span>
+        </button>
+        <button type="button" class="btn-orders" id="openOrdersBtn" aria-label="View my orders">
+          Orders <span class="orders-count" id="ordersCount" hidden>0</span>
         </button>
         <button type="button" class="btn-cart" id="openCartBtn" aria-label="Open basket">
           Basket <span class="cart-count" id="cartCount">0</span>
@@ -279,8 +285,18 @@
             </div>
 
             <div class="control-group">
-              <label class="group-label">3. Sunrise Drop Window</label>
-              <div class="option-grid two-col" id="slotOptions">
+              <label class="group-label">3. Plan &amp; Sunrise Drop Window</label>
+              <div class="option-grid two-col" id="frequencyOptions">
+                <button type="button" class="opt-btn selected" data-freq="One-Time Batch" data-discount="0">
+                  <strong>Single Morning</strong>
+                  <span>One-time fresh drop</span>
+                </button>
+                <button type="button" class="opt-btn" data-freq="Daily Morning (10% Off)" data-discount="0.1">
+                  <strong>Daily Ritual · 10% Off</strong>
+                  <span>Pause or skip anytime</span>
+                </button>
+              </div>
+              <div class="option-grid two-col slot-subgrid" id="slotOptions">
                 <button type="button" class="opt-btn selected" data-slot="6:00 AM – 7:00 AM">
                   <strong>6:00 AM Drop</strong>
                   <span>First morning batch</span>
@@ -294,12 +310,112 @@
 
             <div class="order-summary-row">
               <div>
-                <span class="summary-meta" id="summarySelection">500g Family Matka · Classic A2 Whole</span>
-                <div class="summary-price" id="summaryPrice">₹195</div>
+                <span class="summary-meta" id="summarySelection">500g Family Matka · Classic A2 Whole · 6:00 AM – 7:00 AM</span>
+                <div class="summary-price-wrap">
+                  <div class="summary-price" id="summaryPrice">₹195</div>
+                  <div class="qty-stepper" aria-label="Select quantity">
+                    <button type="button" id="qtyMinusBtn" aria-label="Decrease quantity">−</button>
+                    <span id="qtyValue">1</span>
+                    <button type="button" id="qtyPlusBtn" aria-label="Increase quantity">+</button>
+                  </div>
+                </div>
               </div>
               <button type="button" class="btn-primary" id="addToBasketBtn">Add Matka to Basket</button>
             </div>
           </div>
+        </div>
+
+        <!-- Add-ons & Morning Pairings -->
+        <div class="pairings-wrap">
+          <div class="pairings-head">
+            <div>
+              <p class="eyebrow">Complete Your Morning Table</p>
+              <h3>Small-Batch Pairings &amp; Clay Care</h3>
+            </div>
+            <span class="delivery-hint">Free sunrise delivery on orders ₹299+ · Try code <strong>DAHI10</strong></span>
+          </div>
+          <div class="pairings-grid" id="pairingsGrid">
+            <article class="pairing-card">
+              <div>
+                <strong>Hand-Carved Neem Spoon</strong>
+                <p>Antibacterial natural wood spoon sized for deep terracotta matkas.</p>
+              </div>
+              <div class="pairing-foot">
+                <span>₹85</span>
+                <button type="button" class="btn-addon" data-addon-id="neem-spoon" data-addon-name="Hand-Carved Neem Spoon" data-addon-price="85">+ Add</button>
+              </div>
+            </article>
+            <article class="pairing-card">
+              <div>
+                <strong>Jeera-Mint Matka Chaas (300ml)</strong>
+                <p>Hand-churned buttermilk tempered with roasted cumin and garden mint.</p>
+              </div>
+              <div class="pairing-foot">
+                <span>₹65</span>
+                <button type="button" class="btn-addon" data-addon-id="jeera-chaas" data-addon-name="Jeera-Mint Matka Chaas (300ml)" data-addon-price="65">+ Add</button>
+              </div>
+            </article>
+            <article class="pairing-card">
+              <div>
+                <strong>Forest Wildflower Honey (100g)</strong>
+                <p>Raw single-origin honey harvested to drizzle over warm-set morning curd.</p>
+              </div>
+              <div class="pairing-foot">
+                <span>₹140</span>
+                <button type="button" class="btn-addon" data-addon-id="wild-honey" data-addon-name="Forest Wildflower Honey (100g)" data-addon-price="140">+ Add</button>
+              </div>
+            </article>
+            <article class="pairing-card">
+              <div>
+                <strong>Reusable Terracotta Lid</strong>
+                <p>Extra breathable clay cover to keep chilled matka curd fresh in the fridge.</p>
+              </div>
+              <div class="pairing-foot">
+                <span>₹45</span>
+                <button type="button" class="btn-addon" data-addon-id="clay-lid" data-addon-name="Reusable Terracotta Lid" data-addon-price="45">+ Add</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Nutrition & FAQ -->
+    <section class="faq-section" id="faq">
+      <div class="container faq-layout">
+        <div class="nutrition-panel">
+          <p class="eyebrow">Pure Batch Transparency</p>
+          <h2>Nutrition &amp; Live Cultures</h2>
+          <p class="order-lead">Every matka is cultured fresh nightly from A2 Gir &amp; Sahiwal milk with zero milk powder, gums, or stabilizers.</p>
+          <dl class="nutrition-list">
+            <div><dt>Serving Size</dt><dd>100g Matka Curd</dd></div>
+            <div><dt>Energy</dt><dd>74 kcal</dd></div>
+            <div><dt>A2 Milk Protein</dt><dd>4.1 g</dd></div>
+            <div><dt>Natural Milk Fat</dt><dd>4.3 g (Classic) / 5.6 g (Malai)</dd></div>
+            <div><dt>Live Probiotic Count</dt><dd>10⁸+ CFU / g at dawn</dd></div>
+            <div><dt>Shelf Life</dt><dd>4 days refrigerated (2°C – 5°C)</dd></div>
+          </dl>
+        </div>
+
+        <div class="faq-list">
+          <p class="eyebrow">Common Questions</p>
+          <h2>Before Your First Sunrise Drop</h2>
+          <details open>
+            <summary>How does the terracotta pot return work?</summary>
+            <p>Leave your rinsed matka outside in your morning bag—our rider collects it on the next delivery and credits ₹15 per returned pot toward future orders.</p>
+          </details>
+          <details>
+            <summary>When should I place an order for tomorrow morning?</summary>
+            <p>Orders confirmed before 9:00 PM are poured into fired clay pots tonight at 10:00 PM and delivered chilled between 6:00 AM and 8:30 AM.</p>
+          </details>
+          <details>
+            <summary>Can I pause or modify a Daily Ritual subscription?</summary>
+            <p>Yes—open "Orders" in the top bar anytime to view active schedules or reorder your favourite batch configuration in one tap.</p>
+          </details>
+          <details>
+            <summary>Is the clay lid food-safe and unglazed?</summary>
+            <p>Yes. Both pot and lid are kiln-fired at 920°C from lead-free river clay without synthetic glazes or chemical sealants.</p>
+          </details>
         </div>
       </div>
     </section>
@@ -313,6 +429,11 @@
         <p>Hand-thrown clay · Overnight fermented · Village-to-table morning curd.</p>
       </div>
       <div class="footer-links">
+        <a href="#order">Order Batch</a>
+        <a href="customer-login.html">Customer Login</a>
+        <a href="admin-login.html">Admin Login</a>
+        <a href="tests.html">QA Suite</a>
+        <a href="#faq">Nutrition &amp; FAQ</a>
         <a href="#story-start" id="replayTopBtn">Replay Scroll Story ↑</a>
       </div>
     </div>
@@ -329,14 +450,129 @@
       <p class="cart-empty">Your basket is empty. Pick a clay matka from the morning batch.</p>
     </div>
     <div class="cart-footer">
-      <div class="cart-total-row">
-        <span>Total</span>
-        <strong id="cartTotal">₹0</strong>
+      <div class="promo-row">
+        <input type="text" id="promoInput" placeholder="Promo code (try DAHI10)" aria-label="Promo code" />
+        <button type="button" id="applyPromoBtn">Apply</button>
       </div>
-      <button type="button" class="btn-primary full-width" id="checkoutBtn">Confirm Sunrise Reservation</button>
-      <p class="checkout-note" id="checkoutNote" role="status"></p>
+      <p class="promo-feedback" id="promoFeedback" role="status"></p>
+      <div class="cart-breakdown">
+        <div class="cart-sub-row"><span>Subtotal</span><span id="cartSubtotal">₹0</span></div>
+        <div class="cart-sub-row" id="cartDiscountRow" hidden><span>Discount</span><span id="cartDiscount">−₹0</span></div>
+        <div class="cart-sub-row"><span>Sunrise Delivery</span><span id="cartDelivery">₹0</span></div>
+        <div class="cart-total-row">
+          <span>Total Payable</span>
+          <strong id="cartTotal">₹0</strong>
+        </div>
+      </div>
+      <button type="button" class="btn-primary full-width" id="proceedCheckoutBtn">Proceed to Checkout →</button>
     </div>
   </aside>
+
+  <!-- Checkout & Confirmation Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden></div>
+  <section class="modal-dialog" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle" hidden>
+    <div class="modal-header">
+      <div>
+        <p class="eyebrow">Tomorrow’s Dawn Dispatch</p>
+        <h3 id="checkoutModalTitle">Complete Your Reservation</h3>
+      </div>
+      <button type="button" class="icon-close" id="closeCheckoutBtn" aria-label="Close checkout">✕</button>
+    </div>
+
+    <form id="checkoutForm" class="checkout-form" novalidate>
+      <div class="form-grid">
+        <div class="field">
+          <label for="custName">Full Name *</label>
+          <input type="text" id="custName" required placeholder="e.g. Ananya Rao" />
+        </div>
+        <div class="field">
+          <label for="custPhone">Mobile Number *</label>
+          <input type="tel" id="custPhone" required placeholder="10-digit mobile number" maxlength="10" />
+        </div>
+        <div class="field full">
+          <label for="custAddress">Delivery Address *</label>
+          <input type="text" id="custAddress" required placeholder="Flat / House No., Street, Landmark" />
+        </div>
+        <div class="field">
+          <label for="custPincode">Pincode *</label>
+          <input type="text" id="custPincode" required placeholder="6-digit pincode" maxlength="6" />
+        </div>
+        <div class="field">
+          <label for="deliveryDate">First Delivery Date *</label>
+          <input type="date" id="deliveryDate" required />
+        </div>
+        <div class="field full">
+          <label for="deliveryNotes">Doorstep Instructions (Optional)</label>
+          <input type="text" id="deliveryNotes" placeholder="e.g. Hang inside doorstep cotton bag, do not ring bell" />
+        </div>
+      </div>
+
+      <div class="payment-group">
+        <label class="group-label">Payment Method</label>
+        <div class="payment-options" id="paymentOptions">
+          <label class="pay-option selected">
+            <input type="radio" name="paymentMethod" value="UPI (GPay / PhonePe / Paytm)" checked />
+            <span><strong>UPI Instant</strong><small>Zero fee · QR / VPA</small></span>
+          </label>
+          <label class="pay-option">
+            <input type="radio" name="paymentMethod" value="Pay on Dawn Delivery" />
+            <span><strong>Pay at Doorstep</strong><small>Cash or UPI on drop</small></span>
+          </label>
+          <label class="pay-option">
+            <input type="radio" name="paymentMethod" value="Credit / Debit Card" />
+            <span><strong>Card</strong><small>Visa / Mastercard / RuPay</small></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="checkout-order-box">
+        <div class="checkout-items-mini" id="checkoutItemsMini"></div>
+        <div class="checkout-total-line">
+          <span>Total Amount</span>
+          <strong id="checkoutGrandTotal">₹0</strong>
+        </div>
+      </div>
+
+      <p class="form-error" id="checkoutError" role="alert"></p>
+      <button type="submit" class="btn-primary full-width" id="placeOrderBtn">Place Sunrise Order</button>
+    </form>
+
+    <!-- Receipt State after Successful Checkout -->
+    <div id="orderConfirmationView" class="confirmation-view" hidden>
+      <div class="confirm-badge">✓ Reservation Confirmed</div>
+      <h4>Your matka will be cultured tonight at 10:00 PM.</h4>
+      <p class="confirm-order-id">Order ID: <strong id="confirmOrderId">KD-2026-0001</strong></p>
+      <div class="tracker-steps">
+        <div class="t-step done"><span>1</span><small>Order Logged</small></div>
+        <div class="t-step active"><span>2</span><small>Clay Fired</small></div>
+        <div class="t-step"><span>3</span><small>10 PM Set</small></div>
+        <div class="t-step"><span>4</span><small>Dawn Drop</small></div>
+      </div>
+      <div class="confirm-details" id="confirmDetails"></div>
+      <div class="confirm-actions">
+        <a href="customer-login.html" class="btn-autoplay">Open Customer Dashboard</a>
+        <button type="button" class="btn-autoplay" id="viewAllOrdersFromConfirmBtn">Quick View Orders</button>
+        <button type="button" class="btn-primary" id="continueShoppingBtn">Back to Website</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Order History & Live Tracker Modal -->
+  <section class="modal-dialog" id="ordersModal" role="dialog" aria-modal="true" aria-labelledby="ordersModalTitle" hidden>
+    <div class="modal-header">
+      <div>
+        <p class="eyebrow">Order History &amp; Batch Status</p>
+        <h3 id="ordersModalTitle">Your Sunrise Reservations</h3>
+      </div>
+      <button type="button" class="icon-close" id="closeOrdersBtn" aria-label="Close orders">✕</button>
+    </div>
+    <div class="orders-list" id="ordersList">
+      <p class="cart-empty">No orders placed yet. Configure a matka to reserve tomorrow's morning batch.</p>
+    </div>
+  </section>
+
+  <!-- Toast Notification -->
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite" hidden></div>
 
   <script defer src="app.js"></script>
 </body>

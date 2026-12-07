@@ -1,0 +1,21 @@
+# Changelog
+
+All notable changes to the **Kumbha Dahi** web platform are documented in this file.
+
+## [1.2.0] - 2026-12-07
+### Added
+- **Customer Dashboard (`customer.html`):** Live 5-stage fermentation/delivery tracker, pot-return credit tracking (₹15/pot), search & status filters, receipt modal, one-click reorder, cancellation, and persistent dawn delivery profile.
+- **Admin Operations Dashboard (`admin.html`):** Revenue and order KPIs, nightly 10:00 PM clay pot & drop-window aggregation, inline & bulk status updates, order inspector modal (payment status + kitchen/rider notes), and CSV export.
+- **Client Submission & QA Pack:** `README.md`, `docs/CLIENT_HANDOFF.md`, `docs/ARCHITECTURE.md`, `CONTRIBUTING.md`, `.github/PULL_REQUEST_TEMPLATE.md`, `tests.html`, `tests.js`, `manifest.webmanifest`, `robots.txt`, `sitemap.xml`, `package.json`, `.gitignore`, and `LICENSE`.
+
+### Fixed
+- Local timezone date calculation for tomorrow's default delivery date in checkout (`app.js`).
+- Cross-tab synchronization across storefront, customer dashboard, and admin dashboard via `storage` events.
+
+## [1.1.0] - 2026-12-07
+### Added
+- Complete end-to-end ordering: subscription plans (`Daily Ritual · 10% Off`), quantity steppers, Morning Table Pairings add-ons, promo codes (`DAHI10`, `MATKA50`), free-delivery threshold (`₹299+`), validated checkout modal, confirmation receipt tracker, and Nutrition/FAQ section.
+
+## [1.0.0] - 2026-12-07
+### Added
+- Initial **Kumbha Dahi** storefront featuring the 10-clip scroll-driven Canvas & SVG story across 4 sections, including the overnight moon-to-sunrise sky, night tint, and clock-on-curd overlay.

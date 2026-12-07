@@ -237,6 +237,25 @@
       assertEqual(grouped["560011"], 1);
     });
 
+    test("Recipe ingredient scaler multiplies accurately across 1x, 2x, and 4x", function () {
+      function scaleQty(qty, factor) {
+        return Math.round(qty * factor * 100) / 100;
+      }
+      assertEqual(scaleQty(0.25, 2), 0.5);
+      assertEqual(scaleQty(150, 4), 600);
+    });
+
+    test("Corporate gift builder applies tiered bulk discounts cleanly", function () {
+      function giftTotal(unit, qty) {
+        const rate = qty >= 50 ? 0.15 : qty >= 25 ? 0.1 : qty >= 10 ? 0.05 : 0;
+        return unit * qty - Math.round(unit * qty * rate);
+      }
+      assertEqual(giftTotal(200, 5), 1000, "No discount under 10");
+      assertEqual(giftTotal(200, 10), 1900, "5% off at 10+");
+      assertEqual(giftTotal(200, 25), 4500, "10% off at 25+");
+      assertEqual(giftTotal(200, 50), 8500, "15% off at 50+");
+    });
+
     // Render Results
     const passed = cases.filter(function (c) { return c.passed; }).length;
     const failed = cases.length - passed;

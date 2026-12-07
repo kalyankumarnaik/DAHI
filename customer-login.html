@@ -32,14 +32,15 @@
     <section class="auth-card" aria-labelledby="custLoginTitle">
       <span class="auth-role-badge">Customer Portal</span>
       <h1 id="custLoginTitle">Track your morning matka</h1>
-      <p class="auth-sub">Sign in with your mobile number to follow overnight fermentation, claim ₹15 pot credits, and reorder batches.</p>
+      <p class="auth-sub">Sign in with password or SMS OTP to follow overnight fermentation, claim ₹15 pot credits, and reorder batches.</p>
 
-      <div class="auth-tabs" role="tablist">
-        <button type="button" class="auth-tab active" id="tabSignInBtn" role="tab" aria-selected="true">Sign In</button>
+      <div class="auth-tabs three-col" role="tablist">
+        <button type="button" class="auth-tab active" id="tabSignInBtn" role="tab" aria-selected="true">Password</button>
+        <button type="button" class="auth-tab" id="tabOtpBtn" role="tab" aria-selected="false">OTP Login</button>
         <button type="button" class="auth-tab" id="tabRegisterBtn" role="tab" aria-selected="false">Create Account</button>
       </div>
 
-      <!-- Customer Sign In Form -->
+      <!-- 1. Customer Password Sign In Form -->
       <form id="customerSignInForm" class="auth-form" novalidate>
         <div class="field">
           <label for="custLoginPhone">Mobile Number</label>
@@ -47,13 +48,41 @@
         </div>
         <div class="field">
           <label for="custLoginPass">Password</label>
-          <input type="password" id="custLoginPass" required placeholder="Enter your password" />
+          <div class="password-wrap">
+            <input type="password" id="custLoginPass" required placeholder="Enter your password" />
+            <button type="button" class="btn-toggle-pass" data-target="custLoginPass">Show</button>
+          </div>
+        </div>
+        <div class="auth-row-between">
+          <label class="remember-check">
+            <input type="checkbox" id="rememberCustPhone" checked />
+            <span>Remember mobile</span>
+          </label>
+          <button type="button" class="link-btn" id="openForgotBtn">Forgot password?</button>
         </div>
         <p class="auth-error" id="custSignInError" role="alert"></p>
         <button type="submit" class="btn-primary">Sign In to Customer Dashboard →</button>
       </form>
 
-      <!-- Customer Registration Form -->
+      <!-- 2. Customer OTP Quick Login Form -->
+      <form id="customerOtpForm" class="auth-form" novalidate hidden>
+        <div class="field">
+          <label for="otpPhone">Registered Mobile Number</label>
+          <div class="otp-row">
+            <input type="tel" id="otpPhone" maxlength="10" required placeholder="10-digit mobile number" />
+            <button type="button" class="btn-secondary" id="sendOtpBtn">Send OTP</button>
+          </div>
+        </div>
+        <div class="otp-preview-banner" id="otpPreviewBanner" hidden></div>
+        <div class="field">
+          <label for="otpCodeInput">4-Digit OTP</label>
+          <input type="text" id="otpCodeInput" maxlength="4" placeholder="Enter 4-digit OTP" />
+        </div>
+        <p class="auth-error" id="custOtpError" role="alert"></p>
+        <button type="submit" class="btn-primary">Verify OTP &amp; Sign In →</button>
+      </form>
+
+      <!-- 3. Customer Registration Form -->
       <form id="customerRegisterForm" class="auth-form" novalidate hidden>
         <div class="field">
           <label for="regName">Full Name</label>
@@ -73,10 +102,36 @@
         </div>
         <div class="field">
           <label for="regPass">Create Password (min 4 chars)</label>
-          <input type="password" id="regPass" required placeholder="Choose a password" />
+          <div class="password-wrap">
+            <input type="password" id="regPass" required placeholder="Choose a password" />
+            <button type="button" class="btn-toggle-pass" data-target="regPass">Show</button>
+          </div>
+          <div class="strength-meter" aria-live="polite">
+            <div class="strength-track"><div class="strength-fill" id="regStrengthFill"></div></div>
+            <span class="strength-label" id="regStrengthLabel">Password strength: —</span>
+          </div>
         </div>
         <p class="auth-error" id="custRegError" role="alert"></p>
         <button type="submit" class="btn-primary">Create Account &amp; Continue →</button>
+      </form>
+
+      <!-- 4. Forgot / Reset Password Form -->
+      <form id="customerResetForm" class="auth-form" novalidate hidden>
+        <div class="field">
+          <label for="resetPhone">Registered Mobile Number</label>
+          <input type="tel" id="resetPhone" maxlength="10" required placeholder="10-digit mobile number" />
+        </div>
+        <div class="field">
+          <label for="resetNewPass">New Password (min 4 chars)</label>
+          <div class="password-wrap">
+            <input type="password" id="resetNewPass" required placeholder="Enter new password" />
+            <button type="button" class="btn-toggle-pass" data-target="resetNewPass">Show</button>
+          </div>
+        </div>
+        <p class="auth-error" id="custResetError" role="alert"></p>
+        <p class="auth-success" id="custResetSuccess" role="status"></p>
+        <button type="submit" class="btn-primary">Update Password</button>
+        <button type="button" class="btn-secondary" id="backToSignInBtn">← Back to Sign In</button>
       </form>
 
       <div class="auth-demo-box">
@@ -94,6 +149,7 @@
     </section>
   </main>
 
+  <script defer src="env.config.js"></script>
   <script defer src="auth.js"></script>
 </body>
 </html>

@@ -92,5 +92,6 @@ Then visit:
 ## Promo Codes & Testing Tips
 - **`DAHI10`** — 10% off any basket subtotal.
 - **`MATKA50`** — ₹50 off baskets with ₹250+ subtotal.
+- **Environment Config:** Customize `.env` (based on `.env.example`) for delivery fees, promo rules, pot return credits, or lockout limits, then run `npm run env:sync` (via `scripts/sync-env.mjs`) to regenerate `env.config.js`.
 - Click **Load Sample Orders** inside `customer.html` or `admin.html` to populate realistic multi-stage orders immediately.
 - Open `customer.html` and `admin.html` in two tabs side-by-side (served over `http://localhost`) to observe instant cross-tab status updates.

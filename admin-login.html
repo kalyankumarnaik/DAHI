@@ -41,19 +41,37 @@
         </div>
         <div class="field">
           <label for="adminPasscode">Operator Passcode</label>
-          <input type="password" id="adminPasscode" required placeholder="Enter operator passcode" />
+          <div class="password-wrap">
+            <input type="password" id="adminPasscode" required placeholder="Enter operator passcode" />
+            <button type="button" class="btn-toggle-pass" data-target="adminPasscode">Show</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="adminShift">Active Shift</label>
+          <select id="adminShift">
+            <option value="Night Culturing (8:00 PM – 1:00 AM)">Night Culturing (8:00 PM – 1:00 AM)</option>
+            <option value="Morning Dispatch (5:00 AM – 10:00 AM)">Morning Dispatch (5:00 AM – 10:00 AM)</option>
+          </select>
         </div>
         <p class="auth-error" id="adminLoginError" role="alert"></p>
-        <button type="submit" class="btn-primary">Sign In to Admin Ops →</button>
+        <button type="submit" class="btn-primary" id="adminSignInBtn">Sign In to Admin Ops →</button>
       </form>
 
       <div class="auth-demo-box">
         <div>
-          <strong>Demo Operator Credentials</strong><br />
-          Email: <code>admin@kumbhadahi.in</code> · Pass: <code>matka@2026</code>
+          <strong>Demo Operators</strong><br />
+          Kitchen: <code>admin@kumbhadahi.in</code> / <code>matka@2026</code><br />
+          Rider Lead: <code>dispatch@kumbhadahi.in</code> / <code>dawn@2026</code>
         </div>
         <button type="button" class="btn-secondary" id="fillDemoAdminBtn">Fill Demo</button>
       </div>
+
+      <details class="audit-panel" id="adminAuditPanel">
+        <summary>Recent Operator Sign-In Activity</summary>
+        <div class="audit-list" id="adminAuditList">
+          <span style="color:#575049;">No operator sign-in activity logged yet.</span>
+        </div>
+      </details>
 
       <div class="auth-switch-foot">
         <span>Ordering curd for tomorrow morning?</span>

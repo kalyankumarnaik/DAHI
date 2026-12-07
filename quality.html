@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Batch Quality &amp; Thermal Lab — Kumbha Dahi</title>
+  <link rel="stylesheet" href="dashboards.css" />
+  <link rel="stylesheet" href="extras.css" />
+</head>
+<body>
+  <header class="dash-header">
+    <div class="dash-header-inner">
+      <a href="index.html" class="brand-link">
+        <svg viewBox="0 0 40 40" width="32" height="32" fill="none" aria-hidden="true">
+          <circle cx="20" cy="20" r="18.5" fill="#FAF6EE" stroke="#B85636" stroke-width="1.6"/>
+          <path d="M12.5 19.5C12.5 25 15.8 29.5 20 29.5C24.2 29.5 27.5 25 27.5 19.5C27.5 16.8 25.6 15.2 24.5 14H15.5C14.4 15.2 12.5 16.8 12.5 19.5Z" fill="#B85636"/>
+          <ellipse cx="20" cy="14" rx="5.2" ry="1.8" fill="#FFFDF9" stroke="#1C1917" stroke-width="1.2"/>
+          <circle cx="20" cy="10.5" r="2.2" fill="#38A8E0"/>
+        </svg>
+        <span>
+          <strong>Kumbha Dahi</strong>
+          <small>Dairy Quality Lab</small>
+        </span>
+      </a>
+      <nav class="dash-nav">
+        <a href="index.html" class="nav-pill">Storefront</a>
+        <a href="recipes.html" class="nav-pill">Recipes</a>
+        <a href="quality.html" class="nav-pill active">Batch Lab</a>
+        <a href="gifting.html" class="nav-pill">Gifting</a>
+        <a href="customer-login.html" class="nav-pill">Customer Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="dash-main">
+    <div class="extras-hero">
+      <div>
+        <p class="eyebrow">Nightly Purity &amp; Fermentation Telemetry</p>
+        <h1>Batch Lab &amp; Clay Cooling Curve</h1>
+        <p class="extras-sub">Inspect tonight’s thermal curve from 10:00 PM inoculation (42°C) to 6:00 AM clay-set sealing (28°C), and look up batch purity certificates.</p>
+      </div>
+    </div>
+
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <span class="kpi-label">Milk Protein Purity</span>
+        <strong class="kpi-value">100% A2</strong>
+        <span class="kpi-sub">Gir &amp; Sahiwal morning herd</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Kiln Firing Temp</span>
+        <strong class="kpi-value">920°C</strong>
+        <span class="kpi-sub">Unglazed lead-free river clay</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Target Dawn pH</span>
+        <strong class="kpi-value">4.55 pH</strong>
+        <span class="kpi-sub">Clean sweet-tart balance</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Adulterants / Gums</span>
+        <strong class="kpi-value">0.00%</strong>
+        <span class="kpi-sub">No milk powder or starch</span>
+      </div>
+    </section>
+
+    <div class="lab-grid">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>8-Hour Overnight Clay Cooling &amp; pH Curve</h2>
+        </div>
+        <canvas id="thermalChartCanvas" class="chart-canvas" aria-label="Overnight temperature and pH fermentation chart"></canvas>
+        <p class="order-meta-line" style="margin-top:0.85rem;">
+          Porous terracotta walls allow slow evaporative cooling while drawing out excess whey—creating dense spoon-standing curd without artificial thickeners.
+        </p>
+      </section>
+
+      <aside class="panel">
+        <div class="panel-head">
+          <h2>Batch Certificate Lookup</h2>
+        </div>
+        <p class="order-meta-line">Enter a Batch ID (try <code>B-2026-14</code>, <code>B-2026-15</code>, or any <code>KD-</code> Order ID).</p>
+        <form id="batchLookupForm" class="profile-form">
+          <div class="field">
+            <label for="batchCodeInput">Batch or Order ID</label>
+            <input type="text" id="batchCodeInput" placeholder="e.g. B-2026-14" value="B-2026-14" />
+          </div>
+          <button type="submit" class="btn-primary">Verify Purity Certificate</button>
+        </form>
+        <div class="cert-box" id="certResultBox"></div>
+      </aside>
+    </div>
+  </main>
+
+  <script defer src="env.config.js"></script>
+  <script defer src="quality.js"></script>
+</body>
+</html>

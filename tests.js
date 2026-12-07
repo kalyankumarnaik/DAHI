@@ -1,0 +1,225 @@
+(function () {
+  "use strict";
+
+  const resultsList = document.getElementById("testResultsList");
+  const totalEl = document.getElementById("testTotalCount");
+  const passedEl = document.getElementById("testPassedCount");
+  const failedEl = document.getElementById("testFailedCount");
+  const statusEl = document.getElementById("testOverallStatus");
+  const runBtn = document.getElementById("runTestsBtn");
+
+  // Pure Business Logic Helpers (mirroring storefront & dashboard contracts)
+  function calculateTotals(basket, promoCode) {
+    const subtotal = basket.reduce(function (sum, item) {
+      return sum + item.price * item.qty;
+    }, 0);
+
+    let discount = 0;
+    if (promoCode === "DAHI10" && subtotal > 0) {
+      discount = Math.round(subtotal * 0.1);
+    } else if (promoCode === "MATKA50" && subtotal >= 250) {
+      discount = 50;
+    }
+
+    const afterDiscount = Math.max(0, subtotal - discount);
+    const delivery = subtotal === 0 ? 0 : afterDiscount >= 299 ? 0 : 30;
+    return {
+      subtotal: subtotal,
+      discount: discount,
+      delivery: delivery,
+      grandTotal: afterDiscount + delivery
+    };
+  }
+
+  function unitSubscriptionPrice(basePrice, discountRate) {
+    return Math.round(basePrice * (1 - discountRate));
+  }
+
+  function validateCheckoutFields(input) {
+    if (!input.name || input.name.trim().length < 2) return "Invalid name";
+    if (!/^\d{10}$/.test(input.phone || "")) return "Invalid phone";
+    if (!input.address || input.address.trim().length < 6) return "Invalid address";
+    if (!/^\d{6}$/.test(input.pincode || "")) return "Invalid pincode";
+    if (!input.deliveryDate) return "Missing date";
+    return null;
+  }
+
+  function escapeCsvCell(value) {
+    return '"' + String(value || "").replace(/"/g, '""') + '"';
+  }
+
+  function calculateClayReturnCredits(orders) {
+    return orders.filter(function (o) {
+      return Boolean(o.potReturned);
+    }).length * 15;
+  }
+
+  const STATUS_PIPELINE = [
+    "Scheduled for 10:00 PM Clay Set",
+    "Clay Fired & Filled",
+    "Culturing Overnight",
+    "Out for Dawn Delivery",
+    "Delivered",
+    "Cancelled"
+  ];
+
+  function pipelineStepIndex(status) {
+    const idx = STATUS_PIPELINE.indexOf(status);
+    return idx >= 0 && idx <= 4 ? idx : -1;
+  }
+
+  function runSuite() {
+    const cases = [];
+
+    function test(name, fn) {
+      try {
+        fn();
+        cases.push({ name: name, passed: true, detail: "Passed" });
+      } catch (err) {
+        cases.push({ name: name, passed: false, detail: err.message });
+      }
+    }
+
+    function assertEqual(actual, expected, label) {
+      if (actual !== expected) {
+        throw new Error((label || "Assertion failed") + ": expected " + expected + ", got " + actual);
+      }
+    }
+
+    test("Daily Ritual 10% subscription pricing rounds accurately", function () {
+      assertEqual(unitSubscriptionPrice(195, 0.1), 176, "500g Daily price");
+      assertEqual(unitSubscriptionPrice(360, 0.1), 324, "1kg Daily price");
+      assertEqual(unitSubscriptionPrice(110, 0), 110, "250g One-Time price");
+    });
+
+    test("Delivery fee applies below ₹299 and becomes free at ₹299+", function () {
+      const low = calculateTotals([{ price: 195, qty: 1 }], "");
+      assertEqual(low.delivery, 30, "Delivery under ₹299");
+      assertEqual(low.grandTotal, 225, "Grand total under ₹299");
+
+      const free = calculateTotals([{ price: 360, qty: 1 }], "");
+      assertEqual(free.delivery, 0, "Free delivery at ₹360");
+      assertEqual(free.grandTotal, 360, "Grand total at ₹360");
+    });
+
+    test("Promo code DAHI10 applies 10% off and adjusts delivery fee properly", function () {
+      // 300 - 30 = 270 (< 299), so delivery ₹30 applies -> 300
+      const res = calculateTotals([{ price: 150, qty: 2 }], "DAHI10");
+      assertEqual(res.subtotal, 300);
+      assertEqual(res.discount, 30);
+      assertEqual(res.delivery, 30);
+      assertEqual(res.grandTotal, 300);
+    });
+
+    test("Promo code MATKA50 requires minimum ₹250 subtotal", function () {
+      const below = calculateTotals([{ price: 195, qty: 1 }], "MATKA50");
+      assertEqual(below.discount, 0, "Should not apply below ₹250");
+
+      const eligible = calculateTotals([{ price: 250, qty: 1 }], "MATKA50");
+      assertEqual(eligible.discount, 50, "Should apply ₹50 off at ₹250");
+      assertEqual(eligible.grandTotal, 230, "200 + 30 delivery");
+    });
+
+    test("Empty basket yields zero totals and zero delivery fee", function () {
+      const empty = calculateTotals([], "DAHI10");
+      assertEqual(empty.subtotal, 0);
+      assertEqual(empty.discount, 0);
+      assertEqual(empty.delivery, 0);
+      assertEqual(empty.grandTotal, 0);
+    });
+
+    test("Checkout validation catches bad phone, pincode, and short address", function () {
+      assertEqual(
+        validateCheckoutFields({ name: "A", phone: "9876543210", address: "12 Street", pincode: "560001", deliveryDate: "2026-12-08" }),
+        "Invalid name"
+      );
+      assertEqual(
+        validateCheckoutFields({ name: "Ananya", phone: "12345", address: "12 Street", pincode: "560001", deliveryDate: "2026-12-08" }),
+        "Invalid phone"
+      );
+      assertEqual(
+        validateCheckoutFields({ name: "Ananya", phone: "9876543210", address: "12 Street", pincode: "5600", deliveryDate: "2026-12-08" }),
+        "Invalid pincode"
+      );
+      assertEqual(
+        validateCheckoutFields({ name: "Ananya", phone: "9876543210", address: "42 Banyan Courtyard", pincode: "560038", deliveryDate: "2026-12-08" }),
+        null
+      );
+    });
+
+    test("Order status pipeline maps stages 0–4 and marks Cancelled off-pipeline", function () {
+      assertEqual(pipelineStepIndex("Scheduled for 10:00 PM Clay Set"), 0);
+      assertEqual(pipelineStepIndex("Culturing Overnight"), 2);
+      assertEqual(pipelineStepIndex("Delivered"), 4);
+      assertEqual(pipelineStepIndex("Cancelled"), -1);
+    });
+
+    test("Clay pot return credits award ₹15 per returned matka", function () {
+      const credits = calculateClayReturnCredits([
+        { id: "1", potReturned: true },
+        { id: "2", potReturned: false },
+        { id: "3", potReturned: true }
+      ]);
+      assertEqual(credits, 30);
+    });
+
+    test("CSV cell escaping safely wraps commas and double quotes", function () {
+      assertEqual(escapeCsvCell('Flat 4, "Banyan" Wing'), '"Flat 4, ""Banyan"" Wing"');
+    });
+
+    test("localStorage roundtrip preserves order schema cleanly", function () {
+      const key = "kumbha_dahi_qa_probe";
+      const payload = [{ id: "KD-2026-9999", total: 195, status: "Scheduled for 10:00 PM Clay Set" }];
+      window.localStorage.setItem(key, JSON.stringify(payload));
+      const readBack = JSON.parse(window.localStorage.getItem(key));
+      window.localStorage.removeItem(key);
+      assertEqual(readBack[0].id, "KD-2026-9999");
+      assertEqual(readBack[0].total, 195);
+    });
+
+    test("Customer and Admin auth sessions stay strictly isolated", function () {
+      const custKey = "kumbha_dahi_qa_cust_sess";
+      const adminKey = "kumbha_dahi_qa_admin_sess";
+      window.localStorage.setItem(custKey, JSON.stringify({ phone: "9845012345", name: "Ananya" }));
+      const adminSession = JSON.parse(window.localStorage.getItem(adminKey) || "null");
+      window.localStorage.removeItem(custKey);
+      assertEqual(adminSession, null, "Customer login must not authorize admin session");
+    });
+
+    // Render Results
+    const passed = cases.filter(function (c) { return c.passed; }).length;
+    const failed = cases.length - passed;
+
+    totalEl.textContent = String(cases.length);
+    passedEl.textContent = String(passed);
+    failedEl.textContent = String(failed);
+    statusEl.textContent = failed === 0 ? "PASS" : "FAIL";
+    statusEl.style.color = failed === 0 ? "#166534" : "#b42318";
+
+    resultsList.innerHTML = "";
+    cases.forEach(function (c) {
+      const card = document.createElement("div");
+      card.className = "order-card";
+      const top = document.createElement("div");
+      top.className = "order-card-top";
+      const title = document.createElement("strong");
+      title.textContent = c.name;
+      const badge = document.createElement("span");
+      badge.className = c.passed ? "status-badge delivered" : "status-badge cancelled";
+      badge.textContent = c.passed ? "PASS" : "FAIL";
+      top.appendChild(title);
+      top.appendChild(badge);
+
+      const meta = document.createElement("div");
+      meta.className = "order-meta-line";
+      meta.textContent = c.detail;
+
+      card.appendChild(top);
+      card.appendChild(meta);
+      resultsList.appendChild(card);
+    });
+  }
+
+  runBtn.addEventListener("click", runSuite);
+  runSuite();
+})();

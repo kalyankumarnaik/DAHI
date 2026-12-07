@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Operations Login — Kumbha Dahi</title>
+  <link rel="stylesheet" href="dashboards.css" />
+</head>
+<body id="adminLoginPage" class="auth-body admin-theme">
+  <header class="dash-header">
+    <div class="dash-header-inner">
+      <a href="index.html" class="brand-link">
+        <svg viewBox="0 0 40 40" width="32" height="32" fill="none" aria-hidden="true">
+          <circle cx="20" cy="20" r="18.5" fill="#FAF6EE" stroke="#B85636" stroke-width="1.6"/>
+          <path d="M12.5 19.5C12.5 25 15.8 29.5 20 29.5C24.2 29.5 27.5 25 27.5 19.5C27.5 16.8 25.6 15.2 24.5 14H15.5C14.4 15.2 12.5 16.8 12.5 19.5Z" fill="#B85636"/>
+          <ellipse cx="20" cy="14" rx="5.2" ry="1.8" fill="#FFFDF9" stroke="#1C1917" stroke-width="1.2"/>
+          <circle cx="20" cy="10.5" r="2.2" fill="#38A8E0"/>
+        </svg>
+        <span>
+          <strong>Kumbha Dahi</strong>
+          <small>Operations Gate</small>
+        </span>
+      </a>
+      <nav class="dash-nav">
+        <a href="index.html" class="nav-pill">Storefront</a>
+        <a href="customer-login.html" class="nav-pill">Customer Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="auth-shell">
+    <section class="auth-card" aria-labelledby="adminLoginTitle">
+      <span class="auth-role-badge">Admin &amp; Kitchen Ops</span>
+      <h1 id="adminLoginTitle">Dairy Dispatch Sign In</h1>
+      <p class="auth-sub">Restricted to Kumbha Dahi kitchen &amp; delivery leads for nightly clay-pot batch prep, status updates, and CSV exports.</p>
+
+      <form id="adminSignInForm" class="auth-form" novalidate>
+        <div class="field">
+          <label for="adminEmail">Operator Email</label>
+          <input type="email" id="adminEmail" required placeholder="admin@kumbhadahi.in" />
+        </div>
+        <div class="field">
+          <label for="adminPasscode">Operator Passcode</label>
+          <input type="password" id="adminPasscode" required placeholder="Enter operator passcode" />
+        </div>
+        <p class="auth-error" id="adminLoginError" role="alert"></p>
+        <button type="submit" class="btn-primary">Sign In to Admin Ops →</button>
+      </form>
+
+      <div class="auth-demo-box">
+        <div>
+          <strong>Demo Operator Credentials</strong><br />
+          Email: <code>admin@kumbhadahi.in</code> · Pass: <code>matka@2026</code>
+        </div>
+        <button type="button" class="btn-secondary" id="fillDemoAdminBtn">Fill Demo</button>
+      </div>
+
+      <div class="auth-switch-foot">
+        <span>Ordering curd for tomorrow morning?</span>
+        <a href="customer-login.html">Customer Login →</a>
+      </div>
+    </section>
+  </main>
+
+  <script defer src="auth.js"></script>
+</body>
+</html>

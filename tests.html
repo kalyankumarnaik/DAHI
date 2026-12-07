@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kumbha Dahi — QA &amp; Unit Verification Suite</title>
+  <link rel="stylesheet" href="dashboards.css" />
+</head>
+<body>
+  <header class="dash-header">
+    <div class="dash-header-inner">
+      <a href="index.html" class="brand-link">
+        <span>
+          <strong>Kumbha Dahi</strong>
+          <small>Client QA Verification Suite</small>
+        </span>
+      </a>
+      <nav class="dash-nav">
+        <a href="index.html" class="nav-pill">Storefront</a>
+        <a href="customer.html" class="nav-pill">Customer Dashboard</a>
+        <a href="admin.html" class="nav-pill">Admin Ops</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="dash-main">
+    <div class="dash-hero">
+      <div>
+        <p class="eyebrow">Automated In-Browser Checks</p>
+        <h1>Storefront &amp; Dashboard Verification</h1>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="btn-primary" id="runTestsBtn">Re-Run All Tests</button>
+      </div>
+    </div>
+
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <span class="kpi-label">Total Assertions</span>
+        <strong class="kpi-value" id="testTotalCount">0</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Passed</span>
+        <strong class="kpi-value" id="testPassedCount" style="color: #166534;">0</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Failed</span>
+        <strong class="kpi-value" id="testFailedCount" style="color: #b42318;">0</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Overall Status</span>
+        <strong class="kpi-value" id="testOverallStatus">—</strong>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Test Results</h2>
+      </div>
+      <div class="cards-stack" id="testResultsList"></div>
+    </section>
+  </main>
+
+  <script defer src="tests.js"></script>
+</body>
+</html>

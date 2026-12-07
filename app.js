@@ -1302,23 +1302,54 @@
   requestAnimationFrame(tick);
 
   // ---------------------------------------------------------------------------
-  // Order Configurator & Basket Drawer
+  // End-to-End Order Configurator, Persistent Basket, Checkout & Order History
   // ---------------------------------------------------------------------------
+  const STORAGE_BASKET_KEY = "kumbha_dahi_basket_v1";
+  const STORAGE_ORDERS_KEY = "kumbha_dahi_orders_v1";
+
+  function safeStorageGet(key, fallback) {
+    try {
+      const raw = window.localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (_err) {
+      return fallback;
+    }
+  }
+
+  function safeStorageSet(key, value) {
+    try {
+      window.localStorage.setItem(key, JSON.stringify(value));
+    } catch (_err) {
+      // Ignore storage errors on restricted origins
+    }
+  }
+
   const state = {
     size: "500g Family Matka",
-    price: 195,
+    basePrice: 195,
     style: "Classic A2 Whole",
+    freq: "One-Time Batch",
+    freqDiscount: 0,
     slot: "6:00 AM – 7:00 AM",
-    basket: []
+    qty: 1,
+    promoCode: "",
+    basket: safeStorageGet(STORAGE_BASKET_KEY, []),
+    orders: safeStorageGet(STORAGE_ORDERS_KEY, [])
   };
 
   const sizeButtons = Array.from(document.querySelectorAll("#sizeOptions .opt-btn"));
   const styleButtons = Array.from(document.querySelectorAll("#styleOptions .opt-btn"));
+  const freqButtons = Array.from(document.querySelectorAll("#frequencyOptions .opt-btn"));
   const slotButtons = Array.from(document.querySelectorAll("#slotOptions .opt-btn"));
   const summarySelection = document.getElementById("summarySelection");
   const summaryPrice = document.getElementById("summaryPrice");
   const selectedSizeBadge = document.getElementById("selectedSizeBadge");
+  const showcaseSvg = document.querySelector(".showcase-svg");
+  const qtyMinusBtn = document.getElementById("qtyMinusBtn");
+  const qtyPlusBtn = document.getElementById("qtyPlusBtn");
+  const qtyValue = document.getElementById("qtyValue");
   const addToBasketBtn = document.getElementById("addToBasketBtn");
+  const addonButtons = Array.from(document.querySelectorAll(".btn-addon"));
 
   const cartDrawer = document.getElementById("cartDrawer");
   const cartBackdrop = document.getElementById("cartBackdrop");
@@ -1326,14 +1357,63 @@
   const closeCartBtn = document.getElementById("closeCartBtn");
   const cartItemsEl = document.getElementById("cartItems");
   const cartCountEl = document.getElementById("cartCount");
+  const cartSubtotalEl = document.getElementById("cartSubtotal");
+  const cartDiscountRow = document.getElementById("cartDiscountRow");
+  const cartDiscountEl = document.getElementById("cartDiscount");
+  const cartDeliveryEl = document.getElementById("cartDelivery");
   const cartTotalEl = document.getElementById("cartTotal");
-  const checkoutBtn = document.getElementById("checkoutBtn");
-  const checkoutNote = document.getElementById("checkoutNote");
+  const promoInput = document.getElementById("promoInput");
+  const applyPromoBtn = document.getElementById("applyPromoBtn");
+  const promoFeedback = document.getElementById("promoFeedback");
+  const proceedCheckoutBtn = document.getElementById("proceedCheckoutBtn");
+
+  const modalBackdrop = document.getElementById("modalBackdrop");
+  const checkoutModal = document.getElementById("checkoutModal");
+  const closeCheckoutBtn = document.getElementById("closeCheckoutBtn");
+  const checkoutForm = document.getElementById("checkoutForm");
+  const checkoutItemsMini = document.getElementById("checkoutItemsMini");
+  const checkoutGrandTotal = document.getElementById("checkoutGrandTotal");
+  const checkoutError = document.getElementById("checkoutError");
+  const orderConfirmationView = document.getElementById("orderConfirmationView");
+  const confirmOrderId = document.getElementById("confirmOrderId");
+  const confirmDetails = document.getElementById("confirmDetails");
+  const viewAllOrdersFromConfirmBtn = document.getElementById("viewAllOrdersFromConfirmBtn");
+  const continueShoppingBtn = document.getElementById("continueShoppingBtn");
+
+  const openOrdersBtn = document.getElementById("openOrdersBtn");
+  const ordersCountEl = document.getElementById("ordersCount");
+  const ordersModal = document.getElementById("ordersModal");
+  const closeOrdersBtn = document.getElementById("closeOrdersBtn");
+  const ordersList = document.getElementById("ordersList");
+  const toastBanner = document.getElementById("toastBanner");
+  const deliveryDateInput = document.getElementById("deliveryDate");
+  const paymentRadios = Array.from(document.querySelectorAll('input[name="paymentMethod"]'));
+
+  let toastTimer = null;
+  function showToast(msg) {
+    toastBanner.textContent = msg;
+    toastBanner.hidden = false;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toastBanner.hidden = true;
+    }, 2600);
+  }
+
+  function unitPriceForCurrentConfig() {
+    return Math.round(state.basePrice * (1 - state.freqDiscount));
+  }
 
   function updateOrderSummary() {
-    summarySelection.textContent = state.size + " · " + state.style + " · " + state.slot;
-    summaryPrice.textContent = "₹" + state.price;
-    selectedSizeBadge.textContent = state.size;
+    const unit = unitPriceForCurrentConfig();
+    const total = unit * state.qty;
+    summarySelection.textContent = state.size + " · " + state.style + " · " + state.freq + " · " + state.slot;
+    summaryPrice.textContent = "₹" + total;
+    qtyValue.textContent = String(state.qty);
+    selectedSizeBadge.textContent = state.size + (state.freqDiscount > 0 ? " (Daily)" : "");
+    if (showcaseSvg) {
+      const scale = state.size.startsWith("250g") ? 0.88 : state.size.startsWith("1kg") ? 1.08 : 1;
+      showcaseSvg.style.transform = "scale(" + scale + ")";
+    }
   }
 
   function bindOptionGroup(buttons, onSelect) {
@@ -1351,16 +1431,67 @@
 
   bindOptionGroup(sizeButtons, function (btn) {
     state.size = btn.getAttribute("data-size");
-    state.price = parseInt(btn.getAttribute("data-price"), 10);
+    state.basePrice = parseInt(btn.getAttribute("data-price"), 10);
   });
 
   bindOptionGroup(styleButtons, function (btn) {
     state.style = btn.getAttribute("data-style");
   });
 
+  bindOptionGroup(freqButtons, function (btn) {
+    state.freq = btn.getAttribute("data-freq");
+    state.freqDiscount = parseFloat(btn.getAttribute("data-discount") || "0");
+  });
+
   bindOptionGroup(slotButtons, function (btn) {
     state.slot = btn.getAttribute("data-slot");
   });
+
+  qtyMinusBtn.addEventListener("click", function () {
+    state.qty = Math.max(1, state.qty - 1);
+    updateOrderSummary();
+  });
+
+  qtyPlusBtn.addEventListener("click", function () {
+    state.qty = Math.min(12, state.qty + 1);
+    updateOrderSummary();
+  });
+
+  function calculateTotals() {
+    const subtotal = state.basket.reduce(function (sum, item) {
+      return sum + item.price * item.qty;
+    }, 0);
+
+    let discount = 0;
+    if (state.promoCode === "DAHI10" && subtotal > 0) {
+      discount = Math.round(subtotal * 0.1);
+    } else if (state.promoCode === "MATKA50" && subtotal >= 250) {
+      discount = 50;
+    }
+
+    const afterDiscount = Math.max(0, subtotal - discount);
+    const delivery = subtotal === 0 ? 0 : afterDiscount >= 299 ? 0 : 30;
+    return {
+      subtotal: subtotal,
+      discount: discount,
+      delivery: delivery,
+      grandTotal: afterDiscount + delivery
+    };
+  }
+
+  function addItemToBasket(item) {
+    const existing = state.basket.find(function (b) {
+      return b.key === item.key;
+    });
+    if (existing) {
+      existing.qty += item.qty;
+    } else {
+      state.basket.push(item);
+    }
+    safeStorageSet(STORAGE_BASKET_KEY, state.basket);
+    renderBasket();
+    showToast("Added " + item.qty + "× " + item.title + " to basket");
+  }
 
   function openCart() {
     cartBackdrop.hidden = false;
@@ -1374,12 +1505,29 @@
     cartDrawer.setAttribute("aria-hidden", "true");
   }
 
+  function closeModals() {
+    modalBackdrop.hidden = true;
+    checkoutModal.hidden = true;
+    ordersModal.hidden = true;
+  }
+
   function renderBasket() {
-    cartCountEl.textContent = String(state.basket.length);
-    const total = state.basket.reduce(function (sum, item) {
-      return sum + item.price;
+    const totalUnits = state.basket.reduce(function (sum, item) {
+      return sum + item.qty;
     }, 0);
-    cartTotalEl.textContent = "₹" + total;
+    cartCountEl.textContent = String(totalUnits);
+
+    const totals = calculateTotals();
+    cartSubtotalEl.textContent = "₹" + totals.subtotal;
+    if (totals.discount > 0) {
+      cartDiscountRow.hidden = false;
+      cartDiscountEl.textContent = "−₹" + totals.discount;
+    } else {
+      cartDiscountRow.hidden = true;
+    }
+    cartDeliveryEl.textContent = totals.subtotal === 0 ? "₹0" : totals.delivery === 0 ? "FREE" : "₹" + totals.delivery;
+    cartTotalEl.textContent = "₹" + totals.grandTotal;
+    proceedCheckoutBtn.disabled = state.basket.length === 0;
 
     if (state.basket.length === 0) {
       cartItemsEl.innerHTML = '<p class="cart-empty">Your basket is empty. Pick a clay matka from the morning batch.</p>';
@@ -1390,49 +1538,382 @@
     state.basket.forEach(function (item, index) {
       const row = document.createElement("div");
       row.className = "cart-item";
-      row.innerHTML =
-        "<div><strong>" +
-        item.size +
-        "</strong><small>" +
-        item.style +
-        " · " +
-        item.slot +
-        '</small></div><div style="text-align:right"><strong>₹' +
-        item.price +
-        '</strong><button type="button" class="cart-remove">Remove</button></div>';
 
-      row.querySelector(".cart-remove").addEventListener("click", function () {
-        state.basket.splice(index, 1);
+      const left = document.createElement("div");
+      const titleEl = document.createElement("strong");
+      titleEl.textContent = item.title;
+      const metaEl = document.createElement("small");
+      metaEl.textContent = item.subtitle;
+      left.appendChild(titleEl);
+      left.appendChild(metaEl);
+
+      const right = document.createElement("div");
+      right.className = "cart-item-actions";
+      const lineTotal = document.createElement("strong");
+      lineTotal.textContent = "₹" + item.price * item.qty;
+
+      const stepper = document.createElement("div");
+      stepper.className = "mini-stepper";
+      const minusBtn = document.createElement("button");
+      minusBtn.type = "button";
+      minusBtn.textContent = "−";
+      minusBtn.addEventListener("click", function () {
+        if (item.qty > 1) {
+          item.qty -= 1;
+        } else {
+          state.basket.splice(index, 1);
+        }
+        safeStorageSet(STORAGE_BASKET_KEY, state.basket);
         renderBasket();
       });
+
+      const qtySpan = document.createElement("span");
+      qtySpan.textContent = String(item.qty);
+
+      const plusBtn = document.createElement("button");
+      plusBtn.type = "button";
+      plusBtn.textContent = "+";
+      plusBtn.addEventListener("click", function () {
+        item.qty += 1;
+        safeStorageSet(STORAGE_BASKET_KEY, state.basket);
+        renderBasket();
+      });
+
+      stepper.appendChild(minusBtn);
+      stepper.appendChild(qtySpan);
+      stepper.appendChild(plusBtn);
+
+      const removeBtn = document.createElement("button");
+      removeBtn.type = "button";
+      removeBtn.className = "cart-remove";
+      removeBtn.textContent = "Remove";
+      removeBtn.addEventListener("click", function () {
+        state.basket.splice(index, 1);
+        safeStorageSet(STORAGE_BASKET_KEY, state.basket);
+        renderBasket();
+      });
+
+      right.appendChild(lineTotal);
+      right.appendChild(stepper);
+      right.appendChild(removeBtn);
+
+      row.appendChild(left);
+      row.appendChild(right);
       cartItemsEl.appendChild(row);
     });
   }
 
   addToBasketBtn.addEventListener("click", function () {
-    checkoutNote.textContent = "";
-    state.basket.push({
-      size: state.size,
-      style: state.style,
-      slot: state.slot,
-      price: state.price
+    const unit = unitPriceForCurrentConfig();
+    addItemToBasket({
+      key: [state.size, state.style, state.freq, state.slot].join("|"),
+      title: state.size,
+      subtitle: state.style + " · " + state.freq + " · " + state.slot,
+      price: unit,
+      qty: state.qty
     });
-    renderBasket();
     openCart();
   });
+
+  addonButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const id = btn.getAttribute("data-addon-id");
+      const name = btn.getAttribute("data-addon-name");
+      const price = parseInt(btn.getAttribute("data-addon-price"), 10);
+      addItemToBasket({
+        key: "addon|" + id,
+        title: name,
+        subtitle: "Morning Table Pairing",
+        price: price,
+        qty: 1
+      });
+    });
+  });
+
+  applyPromoBtn.addEventListener("click", function () {
+    const code = promoInput.value.trim().toUpperCase();
+    if (!code) {
+      state.promoCode = "";
+      promoFeedback.textContent = "";
+      renderBasket();
+      return;
+    }
+    const totals = calculateTotals();
+    if (code === "DAHI10") {
+      state.promoCode = "DAHI10";
+      promoFeedback.textContent = "Applied DAHI10: 10% off your batch!";
+    } else if (code === "MATKA50") {
+      if (totals.subtotal < 250) {
+        promoFeedback.textContent = "MATKA50 requires ₹250 minimum subtotal.";
+      } else {
+        state.promoCode = "MATKA50";
+        promoFeedback.textContent = "Applied MATKA50: ₹50 off!";
+      }
+    } else {
+      state.promoCode = "";
+      promoFeedback.textContent = "Invalid code. Try DAHI10 or MATKA50.";
+    }
+    renderBasket();
+  });
+
+  function setDefaultDeliveryDate() {
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const yyyy = tomorrow.getFullYear();
+    const mm = String(tomorrow.getMonth() + 1).padStart(2, "0");
+    const dd = String(tomorrow.getDate()).padStart(2, "0");
+    const iso = yyyy + "-" + mm + "-" + dd;
+    deliveryDateInput.min = iso;
+    if (!deliveryDateInput.value) {
+      deliveryDateInput.value = iso;
+    }
+  }
+  setDefaultDeliveryDate();
+
+  paymentRadios.forEach(function (radio) {
+    radio.addEventListener("change", function () {
+      paymentRadios.forEach(function (r) {
+        r.closest(".pay-option").classList.toggle("selected", r.checked);
+      });
+    });
+  });
+
+  proceedCheckoutBtn.addEventListener("click", function () {
+    if (state.basket.length === 0) return;
+    closeCart();
+    checkoutError.textContent = "";
+    checkoutForm.hidden = false;
+    orderConfirmationView.hidden = true;
+
+    const savedProfile = safeStorageGet("kumbha_dahi_customer_profile_v1", {});
+    if (savedProfile.name && !document.getElementById("custName").value) {
+      document.getElementById("custName").value = savedProfile.name;
+    }
+    if (savedProfile.phone && !document.getElementById("custPhone").value) {
+      document.getElementById("custPhone").value = savedProfile.phone;
+    }
+    if (savedProfile.address && !document.getElementById("custAddress").value) {
+      document.getElementById("custAddress").value = savedProfile.address;
+    }
+    if (savedProfile.pincode && !document.getElementById("custPincode").value) {
+      document.getElementById("custPincode").value = savedProfile.pincode;
+    }
+    if (savedProfile.notes && !document.getElementById("deliveryNotes").value) {
+      document.getElementById("deliveryNotes").value = savedProfile.notes;
+    }
+
+    const totals = calculateTotals();
+    checkoutItemsMini.textContent =
+      state.basket
+        .map(function (i) {
+          return i.qty + "× " + i.title;
+        })
+        .join(" · ") +
+      (totals.delivery === 0 ? " (Free delivery)" : " (+₹" + totals.delivery + " delivery)");
+    checkoutGrandTotal.textContent = "₹" + totals.grandTotal;
+
+    modalBackdrop.hidden = false;
+    checkoutModal.hidden = false;
+  });
+
+  checkoutForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    const name = document.getElementById("custName").value.trim();
+    const phone = document.getElementById("custPhone").value.trim();
+    const address = document.getElementById("custAddress").value.trim();
+    const pincode = document.getElementById("custPincode").value.trim();
+    const dateVal = deliveryDateInput.value;
+    const notes = document.getElementById("deliveryNotes").value.trim();
+    const payment = document.querySelector('input[name="paymentMethod"]:checked').value;
+
+    if (name.length < 2) {
+      checkoutError.textContent = "Please enter your full name.";
+      return;
+    }
+    if (!/^\d{10}$/.test(phone)) {
+      checkoutError.textContent = "Please enter a valid 10-digit mobile number.";
+      return;
+    }
+    if (address.length < 6) {
+      checkoutError.textContent = "Please enter your complete street / flat delivery address.";
+      return;
+    }
+    if (!/^\d{6}$/.test(pincode)) {
+      checkoutError.textContent = "Please enter a valid 6-digit pincode.";
+      return;
+    }
+    if (!dateVal) {
+      checkoutError.textContent = "Please select a morning delivery date.";
+      return;
+    }
+
+    checkoutError.textContent = "";
+    const totals = calculateTotals();
+    const orderId = "KD-" + new Date().getFullYear() + "-" + String(Math.floor(1000 + Math.random() * 9000));
+    const newOrder = {
+      id: orderId,
+      createdAt: new Date().toLocaleString(),
+      deliveryDate: dateVal,
+      customer: { name: name, phone: phone, address: address, pincode: pincode, notes: notes },
+      payment: payment,
+      paymentStatus: payment.indexOf("Doorstep") !== -1 ? "Pending on Delivery" : "Paid",
+      items: state.basket.map(function (i) {
+        return Object.assign({}, i);
+      }),
+      total: totals.grandTotal,
+      status: "Scheduled for 10:00 PM Clay Set",
+      potReturned: false,
+      adminNote: ""
+    };
+
+    safeStorageSet("kumbha_dahi_customer_profile_v1", {
+      name: name,
+      phone: phone,
+      address: address,
+      pincode: pincode,
+      notes: notes
+    });
+
+    state.orders.unshift(newOrder);
+    safeStorageSet(STORAGE_ORDERS_KEY, state.orders);
+    state.basket = [];
+    state.promoCode = "";
+    promoInput.value = "";
+    promoFeedback.textContent = "";
+    safeStorageSet(STORAGE_BASKET_KEY, state.basket);
+
+    renderBasket();
+    renderOrdersList();
+
+    checkoutForm.hidden = true;
+    orderConfirmationView.hidden = false;
+    confirmOrderId.textContent = orderId;
+    confirmDetails.innerHTML = "";
+
+    [
+      "Delivering to: " + name + " (" + phone + ")",
+      "Address: " + address + " — " + pincode,
+      "Morning Drop Date: " + dateVal,
+      "Payment: " + payment + " · Paid/Due: ₹" + totals.grandTotal,
+      notes ? "Doorstep Note: " + notes : ""
+    ]
+      .filter(Boolean)
+      .forEach(function (line) {
+        const div = document.createElement("div");
+        div.textContent = line;
+        confirmDetails.appendChild(div);
+      });
+  });
+
+  function renderOrdersList() {
+    if (state.orders.length > 0) {
+      ordersCountEl.hidden = false;
+      ordersCountEl.textContent = String(state.orders.length);
+    } else {
+      ordersCountEl.hidden = true;
+    }
+
+    if (state.orders.length === 0) {
+      ordersList.innerHTML = '<p class="cart-empty">No orders placed yet. Configure a matka to reserve tomorrow\'s morning batch.</p>';
+      return;
+    }
+
+    ordersList.innerHTML = "";
+    state.orders.forEach(function (ord) {
+      const card = document.createElement("div");
+      card.className = "order-history-card";
+
+      const head = document.createElement("div");
+      head.className = "order-history-head";
+      const idStrong = document.createElement("strong");
+      idStrong.textContent = ord.id;
+      const statusSpan = document.createElement("span");
+      statusSpan.className = "order-status-pill";
+      statusSpan.textContent = ord.status;
+      head.appendChild(idStrong);
+      head.appendChild(statusSpan);
+
+      const meta = document.createElement("div");
+      meta.className = "order-history-meta";
+      meta.textContent =
+        ord.items
+          .map(function (i) {
+            return i.qty + "× " + i.title;
+          })
+          .join(", ") +
+        " · Drop: " +
+        ord.deliveryDate +
+        " · " +
+        ord.payment;
+
+      const foot = document.createElement("div");
+      foot.className = "order-history-foot";
+      const totalStrong = document.createElement("strong");
+      totalStrong.textContent = "₹" + ord.total;
+
+      const reorderBtn = document.createElement("button");
+      reorderBtn.type = "button";
+      reorderBtn.className = "btn-addon";
+      reorderBtn.textContent = "Reorder Batch";
+      reorderBtn.addEventListener("click", function () {
+        ord.items.forEach(function (it) {
+          addItemToBasket(Object.assign({}, it));
+        });
+        closeModals();
+        openCart();
+      });
+
+      foot.appendChild(totalStrong);
+      foot.appendChild(reorderBtn);
+
+      card.appendChild(head);
+      card.appendChild(meta);
+      card.appendChild(foot);
+      ordersList.appendChild(card);
+    });
+  }
 
   openCartBtn.addEventListener("click", openCart);
   closeCartBtn.addEventListener("click", closeCart);
   cartBackdrop.addEventListener("click", closeCart);
+  closeCheckoutBtn.addEventListener("click", closeModals);
+  continueShoppingBtn.addEventListener("click", closeModals);
+  modalBackdrop.addEventListener("click", closeModals);
 
-  checkoutBtn.addEventListener("click", function () {
-    if (state.basket.length === 0) {
-      checkoutNote.textContent = "Please add at least one clay matka first.";
-      return;
-    }
-    const count = state.basket.length;
-    state.basket = [];
-    renderBasket();
-    checkoutNote.textContent = "Reserved! " + count + " fresh matka(s) will be set tonight for sunrise delivery.";
+  openOrdersBtn.addEventListener("click", function () {
+    closeCart();
+    renderOrdersList();
+    modalBackdrop.hidden = false;
+    ordersModal.hidden = false;
   });
+
+  closeOrdersBtn.addEventListener("click", closeModals);
+
+  viewAllOrdersFromConfirmBtn.addEventListener("click", function () {
+    checkoutModal.hidden = true;
+    renderOrdersList();
+    ordersModal.hidden = false;
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      closeCart();
+      closeModals();
+    }
+  });
+
+  window.addEventListener("storage", function (e) {
+    if (e.key === STORAGE_BASKET_KEY) {
+      state.basket = safeStorageGet(STORAGE_BASKET_KEY, []);
+      renderBasket();
+    }
+    if (e.key === STORAGE_ORDERS_KEY) {
+      state.orders = safeStorageGet(STORAGE_ORDERS_KEY, []);
+      renderOrdersList();
+    }
+  });
+
+  updateOrderSummary();
+  renderBasket();
+  renderOrdersList();
 })();

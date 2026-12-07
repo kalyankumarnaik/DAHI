@@ -574,7 +574,8 @@
     const adminSessionPill = document.getElementById("adminSessionPill");
     const adminSignOutBtn = document.getElementById("adminSignOutBtn");
     if (adminSessionPill) {
-      adminSessionPill.textContent = adminSession.name || adminSession.email;
+      const shiftTag = adminSession.shift ? " · " + adminSession.shift.split(" (")[0] : "";
+      adminSessionPill.textContent = (adminSession.role || adminSession.name) + shiftTag;
     }
     if (adminSignOutBtn) {
       adminSignOutBtn.addEventListener("click", function () {

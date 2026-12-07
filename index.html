@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kumbha Dahi — Slow-Set Artisanal Matka Curd</title>
+  <meta name="description" content="Kumbha Dahi: Fresh A2 milk cultured overnight in handmade terracotta matkas. Experience the scroll-driven story from village pour to morning curd." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#story-start" class="brand-mark" aria-label="Kumbha Dahi Home">
+        <span class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="32" height="32" fill="none">
+            <circle cx="20" cy="20" r="18.5" fill="#FAF6EE" stroke="#B85636" stroke-width="1.6"/>
+            <path d="M12.5 19.5C12.5 25 15.8 29.5 20 29.5C24.2 29.5 27.5 25 27.5 19.5C27.5 16.8 25.6 15.2 24.5 14H15.5C14.4 15.2 12.5 16.8 12.5 19.5Z" fill="#B85636"/>
+            <ellipse cx="20" cy="14" rx="5.2" ry="1.8" fill="#FFFDF9" stroke="#1C1917" stroke-width="1.2"/>
+            <path d="M20 8.5C21.6 10.6 22.3 11.7 22.3 12.5C22.3 13.7 21.3 14.5 20 14.5C18.7 14.5 17.7 13.7 17.7 12.5C17.7 11.7 18.4 10.6 20 8.5Z" fill="#38A8E0"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Kumbha Dahi</strong>
+          <small>Slow-Set Matka Curd</small>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="Primary Navigation">
+        <a href="#story-stage">The Ritual</a>
+        <a href="#craft">Why Clay</a>
+        <a href="#order">Order Morning Batch</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-autoplay" id="autoPlayBtn" aria-pressed="false">
+          <span class="play-icon" aria-hidden="true">▶</span>
+          <span class="play-label">Auto-Play Story</span>
+        </button>
+        <button type="button" class="btn-cart" id="openCartBtn" aria-label="Open basket">
+          Basket <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Scroll-Driven 10-Clip Story Experience -->
+  <main id="story-start">
+    <section class="story-scroll-track" id="story-stage" aria-label="Interactive Matka Dahi Making Story">
+      <div class="story-sticky-viewport">
+        <!-- Main High-DPI Procedural Keyframe & Motion Canvas -->
+        <canvas id="sceneCanvas" aria-label="Animated story of making Kumbha Dahi curd in a terracotta matka"></canvas>
+
+        <!-- Night-to-Sunrise Sky & Time HUD (Active primarily in Section 3 / Clip 7) -->
+        <div class="celestial-hud" id="celestialHud" aria-hidden="true">
+          <div class="celestial-pill">
+            <span class="celestial-icon" id="celestialIcon">🌙</span>
+            <span class="celestial-time" id="celestialTime">10:00 PM</span>
+            <span class="celestial-phase" id="celestialPhase">Culturing Begins</span>
+          </div>
+        </div>
+
+        <!-- Hero Intro Overlay (Fades out smoothly as user scrolls into Clip 1) -->
+        <div class="hero-intro" id="heroIntro">
+          <p class="eyebrow">Fresh Village A2 Milk · Terracotta Fired · Overnight Set</p>
+          <h1>Curd that remembers<br />the warmth of the kiln.</h1>
+          <p class="hero-sub">
+            Scroll slowly to witness ten quiet moments — from bare clay and fresh milk to thick, glossy morning dahi.
+          </p>
+          <div class="scroll-cue">
+            <span class="scroll-dot"></span>
+            <span>Scroll to begin the ritual</span>
+          </div>
+        </div>
+
+        <!-- Dynamic Chapter Caption Card -->
+        <aside class="story-caption" id="storyCaption" aria-live="polite">
+          <div class="caption-meta">
+            <span class="section-tag" id="captionSection">SECTION 1 · HERO</span>
+            <span class="clip-tag" id="captionClip">CLIP 01 / 10</span>
+          </div>
+          <h2 id="captionTitle">The Matka Arrives</h2>
+          <p id="captionDesc">A wheel-thrown terracotta pot rolls onto open cotton paper framed by quiet village ink.</p>
+        </aside>
+
+        <!-- Section & Clip Scrubber Navigation -->
+        <nav class="chapter-scrubber" aria-label="Story Chapters">
+          <div class="scrubber-track">
+            <div class="scrubber-fill" id="scrubberFill"></div>
+          </div>
+          <div class="scrubber-steps" id="scrubberSteps">
+            <button type="button" class="step-pill active" data-progress="0.02">
+              <span class="step-num">01</span>
+              <span class="step-name">Matka &amp; Milk</span>
+            </button>
+            <button type="button" class="step-pill" data-progress="0.28">
+              <span class="step-num">02</span>
+              <span class="step-name">Spoon of Curd</span>
+            </button>
+            <button type="button" class="step-pill" data-progress="0.46">
+              <span class="step-num">03</span>
+              <span class="step-name">Blue Flood</span>
+            </button>
+            <button type="button" class="step-pill" data-progress="0.65">
+              <span class="step-num">04</span>
+              <span class="step-name">Overnight Set</span>
+            </button>
+            <button type="button" class="step-pill" data-progress="0.88">
+              <span class="step-num">05</span>
+              <span class="step-name">Packed &amp; Sealed</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Invisible Scroll Chapter Anchors (10 Clips across 4 Sections) -->
+      <div class="scroll-chapters" aria-hidden="true">
+        <div class="scroll-step" data-clip="1"></div>
+        <div class="scroll-step" data-clip="2"></div>
+        <div class="scroll-step" data-clip="3"></div>
+        <div class="scroll-step" data-clip="4"></div>
+        <div class="scroll-step" data-clip="5"></div>
+        <div class="scroll-step" data-clip="6"></div>
+        <div class="scroll-step" data-clip="7"></div>
+        <div class="scroll-step" data-clip="8"></div>
+        <div class="scroll-step" data-clip="9"></div>
+        <div class="scroll-step" data-clip="10"></div>
+      </div>
+    </section>
+
+    <!-- Section: Why Clay & Slow Fermentation -->
+    <section class="editorial-section" id="craft">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">The Craft Behind Every Spoon</p>
+          <h2>No stabilizers. Only porous terracotta and eight quiet hours.</h2>
+        </div>
+
+        <div class="craft-grid">
+          <article class="craft-card">
+            <span class="card-num">01</span>
+            <h3>Breathing Clay Walls</h3>
+            <p>
+              Each unglazed matka is thrown from mineral-rich river clay. Micro-pores gently wick away excess whey, concentrating the curd into a dense, spoon-standing velvet without synthetic thickeners.
+            </p>
+          </article>
+
+          <article class="craft-card">
+            <span class="card-num">02</span>
+            <h3>Single-Herd Dawn Milk</h3>
+            <p>
+              Collected before 5:30 AM from pasture-fed Gir and Sahiwal cows, slow-simmered in wide brass kadhais until creamy, then cooled to body warmth before meeting our heirloom culture.
+            </p>
+          </article>
+
+          <article class="craft-card">
+            <span class="card-num">03</span>
+            <h3>Overnight Thermal Curve</h3>
+            <p>
+              Stirred gently in circles at 10:00 PM and left undisturbed till sunrise. As the pot cools naturally from 42°C to 28°C, beneficial lactobacilli create a clean, sweet-tart finish.
+            </p>
+          </article>
+        </div>
+
+        <!-- Fermentation Curve Strip -->
+        <div class="fermentation-bar">
+          <div class="ferm-point">
+            <strong>10:00 PM</strong>
+            <span>Heirloom jaman folded in</span>
+          </div>
+          <div class="ferm-arrow">→</div>
+          <div class="ferm-point">
+            <strong>01:30 AM</strong>
+            <span>Milk proteins begin webbing</span>
+          </div>
+          <div class="ferm-arrow">→</div>
+          <div class="ferm-point">
+            <strong>04:00 AM</strong>
+            <span>Porous clay draws excess whey</span>
+          </div>
+          <div class="ferm-arrow">→</div>
+          <div class="ferm-point">
+            <strong>06:00 AM</strong>
+            <span>Clay-lidded &amp; sticker-sealed</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Order Morning Batch -->
+    <section class="order-section" id="order">
+      <div class="container">
+        <div class="order-layout">
+          <div class="order-preview">
+            <div class="pot-showcase">
+              <div class="showcase-drip" aria-hidden="true"></div>
+              <svg class="showcase-svg" viewBox="0 0 360 360" role="img" aria-label="Kumbha Dahi Sealed Terracotta Matka">
+                <!-- Corner ink grass -->
+                <path d="M28 320 Q36 290 48 318 M40 322 Q54 282 65 320" stroke="#1C1917" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+                <path d="M295 318 Q308 286 318 318 M312 320 Q325 292 334 320" stroke="#1C1917" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+                <!-- Ground shadow -->
+                <ellipse cx="180" cy="306" rx="92" ry="16" fill="rgba(28,25,23,0.14)"/>
+                <!-- Matka body -->
+                <defs>
+                  <radialGradient id="clayBodyGrad" cx="38%" cy="42%" r="65%">
+                    <stop offset="0%" stop-color="#D87D58"/>
+                    <stop offset="55%" stop-color="#B85636"/>
+                    <stop offset="100%" stop-color="#7D331B"/>
+                  </radialGradient>
+                  <linearGradient id="lidGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#9A4326"/>
+                    <stop offset="40%" stop-color="#D77B56"/>
+                    <stop offset="100%" stop-color="#7A3119"/>
+                  </linearGradient>
+                </defs>
+                <path d="M118 134 C90 162 78 206 86 244 C95 286 135 306 180 306 C225 306 265 286 274 244 C282 206 270 162 242 134 Z" fill="url(#clayBodyGrad)"/>
+                <!-- Neck ring -->
+                <ellipse cx="180" cy="130" rx="64" ry="15" fill="#9A4326" stroke="#6E2B15" stroke-width="1.5"/>
+                <!-- Clay Lid -->
+                <path d="M108 124 C112 96 144 88 180 88 C216 88 248 96 252 124 C232 136 128 136 108 124 Z" fill="url(#lidGrad)"/>
+                <ellipse cx="180" cy="88" rx="20" ry="7" fill="#D87D58" stroke="#85381E" stroke-width="1.2"/>
+                <circle cx="180" cy="82" r="9" fill="#B85636" stroke="#7A3119" stroke-width="1.2"/>
+                <!-- Brand Sticker on Belly -->
+                <g transform="translate(180, 224)">
+                  <circle r="44" fill="#FAF6EE" stroke="#38A8E0" stroke-width="2.2"/>
+                  <circle r="39" fill="none" stroke="#B85636" stroke-width="1.2" stroke-dasharray="3 2"/>
+                  <text y="-15" text-anchor="middle" font-family="Georgia, serif" font-size="9.5" font-weight="700" fill="#1C1917" letter-spacing="1.2">KUMBHA</text>
+                  <text y="24" text-anchor="middle" font-family="Georgia, serif" font-size="8" font-weight="700" fill="#B85636" letter-spacing="1.5">MATKA DAHI</text>
+                  <path d="M-11 2 C-11 9 -6 14 0 14 C6 14 11 9 11 2 C11 -2 8 -5 6 -6 H-6 C-8 -5 -11 -2 -11 2 Z" fill="#B85636"/>
+                  <ellipse cx="0" cy="-6" rx="7" ry="2.2" fill="#FFFDF9" stroke="#1C1917" stroke-width="1"/>
+                  <circle cx="0" cy="-11" r="2.2" fill="#38A8E0"/>
+                </g>
+              </svg>
+              <div class="pot-badge" id="selectedSizeBadge">500g Family Matka</div>
+            </div>
+          </div>
+
+          <div class="order-controls">
+            <p class="eyebrow">Reserve Tomorrow’s Morning Batch</p>
+            <h2>Choose Your Matka</h2>
+            <p class="order-lead">
+              Set fresh tonight in fired clay, sealed at dawn, and delivered cool in reusable terracotta.
+            </p>
+
+            <div class="control-group">
+              <label class="group-label">1. Pot Size</label>
+              <div class="option-grid" id="sizeOptions">
+                <button type="button" class="opt-btn" data-size="250g Tasting Matka" data-price="110">
+                  <strong>250g</strong>
+                  <span>Tasting Matka · ₹110</span>
+                </button>
+                <button type="button" class="opt-btn selected" data-size="500g Family Matka" data-price="195">
+                  <strong>500g</strong>
+                  <span>Family Matka · ₹195</span>
+                </button>
+                <button type="button" class="opt-btn" data-size="1kg Feast Handi" data-price="360">
+                  <strong>1 kg</strong>
+                  <span>Feast Handi · ₹360</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="group-label">2. Milk Profile</label>
+              <div class="option-grid" id="styleOptions">
+                <button type="button" class="opt-btn selected" data-style="Classic A2 Whole">
+                  <strong>Classic A2</strong>
+                  <span>Balanced &amp; velvety</span>
+                </button>
+                <button type="button" class="opt-btn" data-style="Malai-Rich Top">
+                  <strong>Malai-Rich</strong>
+                  <span>Extra golden cream cap</span>
+                </button>
+                <button type="button" class="opt-btn" data-style="Light Skimmed">
+                  <strong>Light Set</strong>
+                  <span>Crisp &amp; refreshing</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="group-label">3. Sunrise Drop Window</label>
+              <div class="option-grid two-col" id="slotOptions">
+                <button type="button" class="opt-btn selected" data-slot="6:00 AM – 7:00 AM">
+                  <strong>6:00 AM Drop</strong>
+                  <span>First morning batch</span>
+                </button>
+                <button type="button" class="opt-btn" data-slot="7:30 AM – 8:30 AM">
+                  <strong>7:30 AM Drop</strong>
+                  <span>Breakfast window</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="order-summary-row">
+              <div>
+                <span class="summary-meta" id="summarySelection">500g Family Matka · Classic A2 Whole</span>
+                <div class="summary-price" id="summaryPrice">₹195</div>
+              </div>
+              <button type="button" class="btn-primary" id="addToBasketBtn">Add Matka to Basket</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Kumbha Dahi</strong>
+        <p>Hand-thrown clay · Overnight fermented · Village-to-table morning curd.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#story-start" id="replayTopBtn">Replay Scroll Story ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-out Basket Drawer -->
+  <div class="cart-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Your Matka Basket">
+    <div class="cart-header">
+      <h3>Your Morning Basket</h3>
+      <button type="button" class="icon-close" id="closeCartBtn" aria-label="Close basket">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <p class="cart-empty">Your basket is empty. Pick a clay matka from the morning batch.</p>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Total</span>
+        <strong id="cartTotal">₹0</strong>
+      </div>
+      <button type="button" class="btn-primary full-width" id="checkoutBtn">Confirm Sunrise Reservation</button>
+      <p class="checkout-note" id="checkoutNote" role="status"></p>
+    </div>
+  </aside>
+
+  <script defer src="app.js"></script>
+</body>
+</html>

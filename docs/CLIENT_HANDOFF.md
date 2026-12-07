@@ -18,12 +18,14 @@ Because all assets, animations, and state persistence run natively in the browse
 | Scroll-Driven 10-Clip Story | `index.html`, `app.js`, `styles.css` | Ready |
 | Matka Configurator & Pairings | `index.html`, `app.js` | Ready |
 | Basket, Promos & Checkout Flow | `index.html`, `app.js` | Ready |
-| Customer Order & Credit Portal | `customer.html`, `dashboards.js` | Ready |
-| Admin Kitchen & Dispatch Ops | `admin.html`, `dashboards.js` | Ready |
+| Separate Customer & Admin Logins | `customer-login.html`, `admin-login.html`, `auth.js` | Ready |
+| Customer Order, Ritual & Credit Portal | `customer.html`, `dashboards.js`, `print.css` | Ready |
+| Admin Kitchen, Route-Sheet & Dispatch Ops | `admin.html`, `dashboards.js`, `print.css` | Ready |
+| Environment Config & Sync Script | `.env.example`, `env.config.js`, `scripts/sync-env.mjs` | Ready |
 | Cross-Tab Real-Time Sync | `app.js`, `dashboards.js` | Ready |
 | CSV Export & Demo Seeding | `dashboards.js` | Ready |
 | Browser QA Test Suite | `tests.html`, `tests.js` | Ready |
-| Documentation & PR Templates | `README.md`, `docs/*`, `.github/*` | Ready |
+| Documentation, Security & Templates | `README.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `.editorconfig`, `docs/*`, `.github/*` | Ready |
 
 ---
 

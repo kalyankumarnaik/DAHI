@@ -20,14 +20,16 @@ A complete, zero-dependency static web application featuring a **10-clip scroll-
 - **Persistent Basket & Promo Engine:** Quantity steppers, automatic ₹299+ free delivery threshold, and promo codes (`DAHI10` for 10% off, `MATKA50` for ₹50 off ₹250+).
 - **Validated Checkout & Receipt Tracker:** Validates customer name, 10-digit phone, address, 6-digit pincode, local delivery date, and payment option (`UPI Instant`, `Pay at Doorstep`, `Card`), generating a unique Order ID (`KD-YYYY-XXXX`).
 
-### 3. Customer Dashboard (`customer.html`)
+### 3. Customer Login & Dashboard (`customer-login.html`, `customer.html`)
+- **Dedicated Customer Auth:** Sign in via Password or **4-digit SMS OTP quick login**, register a new account with a live password strength meter, reset forgotten passwords, and remember mobile numbers.
 - Live 5-stage fermentation & delivery tracker (`Order Logged` → `Clay Fired` → `10 PM Set` → `Dawn Drop` → `Delivered`).
 - KPI cards for active reservations, total orders, ₹15-per-pot clay return credits, and total spend.
-- Search & status filters (`All`, `Active`, `Delivered`, `Cancelled`), itemized receipts, 1-click batch reordering, pot return logging, cancellation, and saved delivery profile auto-prefill.
+- Search & status filters (`All`, `Active`, `Delivered`, `Cancelled`), itemized printable receipts (`print.css`), **Pause/Resume Ritual** & **Skip +1 Day** controls for Daily Rituals, 1-click batch reordering, pot return logging, cancellation, and saved delivery profile auto-prefill.
 
-### 4. Admin Operations Dashboard (`admin.html`)
+### 4. Admin Login & Operations Dashboard (`admin-login.html`, `admin.html`)
+- **Dedicated Operator Auth:** Multi-operator support (`admin@kumbhadahi.in`, `dispatch@kumbhadahi.in`), active shift selector (`Night Culturing` vs `Morning Dispatch`), 3-attempt 15s lockout timer, and recent sign-in audit log.
 - Gross revenue, paid vs. doorstep split, active queue count, total units, and returned clay pots.
-- **Nightly Kitchen Aggregation:** Automatically groups active orders by pot/pairing counts and `6:00 AM` vs `7:30 AM` drop splits.
+- **Nightly Kitchen Aggregation & Rider Route-Sheet:** Automatically groups active orders by pot/pairing counts, `6:00 AM` vs `7:30 AM` drop splits, and **Pincode Route-Sheets** with one-click print support.
 - Search, multi-filter table, inline status updates, bulk status actions, Order Inspector modal (payment status + kitchen/rider notes + delete), and **CSV export** (`kumbha-dahi-orders.csv`).
 - Cross-tab live sync via `localStorage` and `storage` events.
 
@@ -44,21 +46,32 @@ curd/
 ├── admin.html                    # Admin kitchen prep, dispatch & CSV ops dashboard
 ├── styles.css                    # Storefront & checkout responsive theme
 ├── dashboards.css                # Shared Login, Customer & Admin dashboard styles
+├── print.css                     # Clean print stylesheet for receipts & route sheets
+├── env.config.js                 # Browser runtime environment config (window.KUMBHA_ENV)
+├── .env.example                  # Environment variable template
 ├── app.js                        # 60fps Canvas story renderer & storefront logic
-├── auth.js                       # Customer & Admin login, registration & session routing
+├── auth.js                       # Customer & Admin login, OTP, reset, lockout & audit log
 ├── dashboards.js                 # Customer & Admin dashboard state + cross-tab sync
 ├── tests.html                    # Browser-based QA & unit verification suite
-├── tests.js                      # Assertions for pricing, promos, storage & CSV
+├── tests.js                      # Assertions for pricing, promos, auth, env & routing
+├── scripts/
+│   └── sync-env.mjs              # Node script to regenerate env.config.js from .env
 ├── manifest.webmanifest          # Web app manifest
 ├── robots.txt                    # Search crawler rules
 ├── sitemap.xml                   # Sitemap for storefront & portals
 ├── package.json                  # Project metadata & static server scripts
 ├── CHANGELOG.md                  # Versioned release notes
+├── CODE_OF_CONDUCT.md            # Community & contributor standards
 ├── CONTRIBUTING.md               # Branching & manual pull request workflow
+├── SECURITY.md                   # Security policy & demo credential disclosure
 ├── LICENSE                       # MIT License
+├── .editorconfig                 # Consistent indentation & encoding settings
 ├── .gitignore                    # Standard OS, editor & build ignores
 ├── .github/
-│   └── PULL_REQUEST_TEMPLATE.md  # Structured PR review checklist
+│   ├── PULL_REQUEST_TEMPLATE.md  # Structured PR review checklist
+│   └── ISSUE_TEMPLATE/
+│       ├── bug_report.md         # Bug report template
+│       └── feature_request.md    # Feature request template
 └── docs/
     ├── ARCHITECTURE.md           # State schemas, scroll timeline & sync flow
     └── CLIENT_HANDOFF.md         # Client delivery notes, QA & deployment guide

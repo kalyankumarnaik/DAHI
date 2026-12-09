@@ -138,6 +138,17 @@ body {
   gap: 0.65rem;
 }
 
+.lang-select {
+  border: 1px solid var(--border);
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 0.42rem 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
 .btn-autoplay,
 .btn-orders,
 .btn-cart {

@@ -800,6 +800,12 @@
           target.paymentStatus = paySelect.value;
           target.adminNote = noteInput.value.trim();
           saveOrders(all);
+          if (window.KumbhaApi) {
+            window.KumbhaApi.patchOrder(order.id, {
+              paymentStatus: target.paymentStatus,
+              adminNote: target.adminNote
+            });
+          }
           closeInspector();
           render();
           showToast("Updated ops details for " + order.id);
@@ -1038,6 +1044,9 @@
           if (target) {
             target.status = sel.value;
             saveOrders(all);
+            if (window.KumbhaApi) {
+              window.KumbhaApi.patchOrder(ord.id, { status: target.status });
+            }
             render();
             showToast(ord.id + " → " + sel.value);
           }

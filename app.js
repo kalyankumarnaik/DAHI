@@ -1783,6 +1783,9 @@
 
     state.orders.unshift(newOrder);
     safeStorageSet(STORAGE_ORDERS_KEY, state.orders);
+    if (window.KumbhaApi) {
+      window.KumbhaApi.createOrder(newOrder);
+    }
     state.basket = [];
     state.promoCode = "";
     promoInput.value = "";

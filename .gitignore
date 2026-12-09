@@ -19,5 +19,6 @@ temp/
 node_modules/
 dist/
 build/
+data/
 .env
 .env.local

@@ -1920,6 +1920,50 @@
     }
   });
 
+  // ---------------------------------------------------------------------------
+  // Pincode Serviceability Checker & PWA Service Worker Registration
+  // ---------------------------------------------------------------------------
+  const SERVICEABLE_PREFIXES = {
+    "560": "Bengaluru Dawn Hub (6:00 AM & 7:30 AM slots open)",
+    "400": "Mumbai Coastal Cold-Chain (6:00 AM & 7:30 AM slots open)",
+    "411": "Pune Heritage Clay Hub (6:00 AM & 7:30 AM slots open)",
+    "500": "Hyderabad Morning Express (7:30 AM slot open)",
+    "110": "Delhi NCR Dawn Route (6:00 AM & 7:30 AM slots open)"
+  };
+
+  const pincodeInput = document.getElementById("pincodeCheckInput");
+  const checkPincodeBtn = document.getElementById("checkPincodeBtn");
+  const pincodeResult = document.getElementById("pincodeResult");
+
+  if (checkPincodeBtn && pincodeInput && pincodeResult) {
+    checkPincodeBtn.addEventListener("click", function () {
+      const pin = pincodeInput.value.trim();
+      if (!/^\d{6}$/.test(pin)) {
+        pincodeResult.style.color = "#b42318";
+        pincodeResult.textContent = "Please enter a valid 6-digit pincode.";
+        return;
+      }
+      const hub = SERVICEABLE_PREFIXES[pin.slice(0, 3)];
+      if (hub) {
+        pincodeResult.style.color = "#166534";
+        pincodeResult.textContent = "✓ Serviceable! " + hub + " — Order before 9:00 PM for tomorrow.";
+        const checkoutPin = document.getElementById("custPincode");
+        if (checkoutPin && !checkoutPin.value) checkoutPin.value = pin;
+      } else {
+        pincodeResult.style.color = "#9a3412";
+        pincodeResult.textContent = "Chilled courier drops in " + pin + " run Wed & Sat mornings (pre-book at checkout).";
+      }
+    });
+  }
+
+  if ("serviceWorker" in navigator && (window.location.protocol === "http:" || window.location.protocol === "https:")) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("./sw.js").catch(function () {
+        // Ignore registration errors in restricted contexts
+      });
+    });
+  }
+
   updateOrderSummary();
   renderBasket();
   renderOrdersList();

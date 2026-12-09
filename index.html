@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <a href="#order" class="skip-link">Skip to Order</a>
   <!-- Top Navigation -->
   <header class="site-header" id="siteHeader">
     <div class="header-inner">
@@ -311,6 +312,15 @@
               </div>
             </div>
 
+            <div class="pincode-checker">
+              <label class="group-label" for="pincodeCheckInput">4. Check Dawn Delivery Eligibility</label>
+              <div class="pincode-row">
+                <input type="text" id="pincodeCheckInput" maxlength="6" placeholder="Enter 6-digit pincode (e.g. 560038)" />
+                <button type="button" class="btn-addon" id="checkPincodeBtn">Check</button>
+              </div>
+              <p class="pincode-result" id="pincodeResult" role="status"></p>
+            </div>
+
             <div class="order-summary-row">
               <div>
                 <span class="summary-meta" id="summarySelection">500g Family Matka · Classic A2 Whole · 6:00 AM – 7:00 AM</span>
@@ -380,6 +390,52 @@
             </article>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Section: Verified Morning Reviews -->
+    <section class="reviews-section" id="reviews">
+      <div class="container">
+        <div class="reviews-top">
+          <div>
+            <p class="eyebrow">Morning Table Feedback</p>
+            <h2>What Early Risers Say</h2>
+            <p class="reviews-meta">
+              <strong id="reviewsAverage">4.9 ★</strong> · <span id="reviewsCount">3 verified morning notes</span>
+            </p>
+          </div>
+          <div class="filter-tabs" id="reviewFilterTabs" role="group" aria-label="Filter reviews by pot size">
+            <button type="button" class="rev-tab active" data-size="all">All Sizes</button>
+            <button type="button" class="rev-tab" data-size="250g">250g</button>
+            <button type="button" class="rev-tab" data-size="500g">500g</button>
+            <button type="button" class="rev-tab" data-size="1kg">1kg</button>
+          </div>
+        </div>
+
+        <div class="craft-grid" id="reviewsGrid"></div>
+
+        <form id="reviewForm" class="review-form" novalidate>
+          <h3>Share Your Morning Tasting Note</h3>
+          <div class="review-form-grid">
+            <input type="text" id="revAuthor" required placeholder="Your Name *" />
+            <input type="text" id="revCity" placeholder="Neighborhood (e.g. Indiranagar)" />
+            <select id="revSize" aria-label="Matka size">
+              <option value="500g">500g Family Matka</option>
+              <option value="250g">250g Tasting Matka</option>
+              <option value="1kg">1kg Feast Handi</option>
+            </select>
+            <select id="revRating" aria-label="Rating">
+              <option value="5">5 ★ — Velvety &amp; Thick</option>
+              <option value="4">4 ★ — Fresh &amp; Balanced</option>
+              <option value="3">3 ★ — Good</option>
+            </select>
+          </div>
+          <textarea id="revNote" rows="2" required placeholder="How was the texture, clay aroma, and dawn drop?"></textarea>
+          <div class="review-form-foot">
+            <span class="pincode-result" id="reviewFeedback" role="status"></span>
+            <button type="submit" class="btn-primary">Publish Review</button>
+          </div>
+        </form>
       </div>
     </section>
 
@@ -582,5 +638,6 @@
 
   <script defer src="env.config.js"></script>
   <script defer src="app.js"></script>
+  <script defer src="reviews.js"></script>
 </body>
 </html>

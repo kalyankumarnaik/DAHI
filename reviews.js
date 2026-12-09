@@ -140,7 +140,7 @@
     const now = new Date();
     const dateStr = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
     const list = loadReviews();
-    list.unshift({
+    const entry = {
       id: "REV-" + Math.floor(200 + Math.random() * 800),
       author: author,
       city: city,
@@ -148,8 +148,12 @@
       rating: rating,
       note: note,
       date: dateStr
-    });
+    };
+    list.unshift(entry);
     saveReviews(list);
+    if (window.KumbhaApi) {
+      window.KumbhaApi.createReview(entry);
+    }
     form.reset();
     feedbackEl.textContent = "Thank you! Your morning tasting note has been published.";
     render();

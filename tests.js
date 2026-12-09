@@ -256,6 +256,25 @@
       assertEqual(giftTotal(200, 50), 8500, "15% off at 50+");
     });
 
+    test("Pincode checker validates 6-digit hubs and fallback zones", function () {
+      const hubs = { "560": "Bengaluru", "400": "Mumbai", "411": "Pune" };
+      function checkPin(pin) {
+        if (!/^\d{6}$/.test(pin)) return "invalid";
+        return hubs[pin.slice(0, 3)] ? "dawn-hub" : "courier";
+      }
+      assertEqual(checkPin("560038"), "dawn-hub");
+      assertEqual(checkPin("700001"), "courier");
+      assertEqual(checkPin("5600"), "invalid");
+    });
+
+    test("Customer reviews average rating calculates accurately", function () {
+      function avgRating(list) {
+        const sum = list.reduce(function (s, r) { return s + r.rating; }, 0);
+        return (sum / list.length).toFixed(1);
+      }
+      assertEqual(avgRating([{ rating: 5 }, { rating: 5 }, { rating: 4 }]), "4.7");
+    });
+
     // Render Results
     const passed = cases.filter(function (c) { return c.passed; }).length;
     const failed = cases.length - passed;

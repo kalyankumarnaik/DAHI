@@ -93,6 +93,21 @@
       <div class="batch-grid" id="adminRouteGrid"></div>
     </section>
 
+    <!-- Milk Procurement & Clay-Pot Inventory Ledger -->
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Dairy &amp; Kiln Stock</p>
+          <h2>Milk Procurement &amp; Clay-Pot Ledger</h2>
+        </div>
+        <div class="hero-actions">
+          <span class="order-meta-line" id="inventoryLowAlert" style="margin:0;font-weight:600;"></span>
+          <button type="button" class="btn-secondary" id="resetInventoryBtn">Reset Defaults</button>
+        </div>
+      </div>
+      <div class="batch-grid" id="inventoryLedgerGrid"></div>
+    </section>
+
     <!-- Full Order Management Table -->
     <section class="panel">
       <div class="panel-head">
@@ -165,5 +180,6 @@
   <script defer src="env.config.js"></script>
   <script defer src="api-client.js"></script>
   <script defer src="dashboards.js"></script>
+  <script defer src="inventory.js"></script>
 </body>
 </html>

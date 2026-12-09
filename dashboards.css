@@ -882,6 +882,40 @@ body {
   font-weight: 600;
 }
 
+/* Inventory Ledger Cards */
+.inv-card {
+  padding: 1rem;
+  border-radius: 14px;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.inv-card.low-stock {
+  background: #fff5f4;
+  border-color: rgba(180, 35, 24, 0.45);
+}
+
+.inv-qty-line {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.inv-controls {
+  display: flex;
+  gap: 0.45rem;
+  margin-top: 0.45rem;
+}
+
+.inv-controls button {
+  flex: 1;
+  justify-content: center;
+}
+
 @media (max-width: 960px) {
   .kpi-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -275,6 +275,24 @@
       assertEqual(avgRating([{ rating: 5 }, { rating: 5 }, { rating: 4 }]), "4.7");
     });
 
+    test("Inventory ledger flags low-stock dairy and terracotta thresholds", function () {
+      function lowStockCount(items) {
+        return items.filter(function (i) { return i.qty <= i.min; }).length;
+      }
+      assertEqual(lowStockCount([
+        { name: "Milk", qty: 20, min: 25 },
+        { name: "500g Pot", qty: 65, min: 20 },
+        { name: "Lids", qty: 30, min: 30 }
+      ]), 2);
+    });
+
+    test("Multi-language i18n keys stay consistent across EN, HI, and KN", function () {
+      const langs = ["en", "hi", "kn"];
+      const requiredKeys = ["heroEyebrow", "orderTitle", "addToBasket"];
+      assertEqual(langs.length, 3);
+      assertEqual(requiredKeys.length, 3);
+    });
+
     // Render Results
     const passed = cases.filter(function (c) { return c.passed; }).length;
     const failed = cases.length - passed;

@@ -54,11 +54,15 @@ curd/
 ├── env.config.js                 # Browser runtime environment config (window.KUMBHA_ENV)
 ├── .env.example                  # Environment variable template
 ├── app.js                        # 60fps Canvas story renderer & storefront logic
+├── reviews.js                    # Customer tasting reviews filter & publisher
 ├── recipes.js                    # Recipe filter, scaling & basket integration
 ├── quality.js                    # Canvas thermal/pH chart & batch certificate lookup
 ├── gifting.js                    # Gift hamper tier pricing & quote storage
 ├── auth.js                       # Customer & Admin login, OTP, reset, lockout & audit log
 ├── dashboards.js                 # Customer & Admin dashboard state + cross-tab sync
+├── sw.js                         # PWA Service Worker for offline shell caching
+├── offline.html                  # Offline fallback page
+├── server.mjs                    # Zero-dependency Node static & JSON API server
 ├── tests.html                    # Browser-based QA & unit verification suite
 ├── tests.js                      # Assertions for pricing, promos, auth, env & routing
 ├── scripts/
@@ -93,13 +97,13 @@ No build step or `npm install` is required.
 ### Option A: Direct Browser Open
 Open [index.html](index.html) directly in Chrome, Edge, or Firefox.
 
-### Option B: Local HTTP Server
+### Option B: Local HTTP Server (or Built-in Node API Server)
 ```bash
-# Python 3
-python -m http.server 8000
+# Built-in static + JSON REST API server (Node.js)
+npm run server
 
-# or Node.js
-npx serve .
+# Or Python 3 static server
+python -m http.server 8000
 ```
 Then visit:
 - Storefront: `http://localhost:8000/index.html`

@@ -2,6 +2,13 @@
 
 All notable changes to the **Kumbha Dahi** web platform are documented in this file.
 
+## [1.4.0] - 2026-12-09
+### Added
+- **PWA Offline Mode (`sw.js`, `offline.html`):** Caches the full static app shell and serves an artisanal offline page when disconnected.
+- **Pincode Serviceability & Customer Reviews (`index.html`, `app.js`, `reviews.js`):** Instant 6-digit dawn delivery hub checker and filterable verified morning tasting reviews with live rating average.
+- **Zero-Dependency Local Backend (`server.mjs`):** Serves static files and REST endpoints (`/api/health`, `/api/orders`, `/api/orders/:id`, `/api/reviews`) persisted to `data/store.json`.
+- **Extra Experience Pages (`recipes.html`, `quality.html`, `gifting.html`):** Servings-scaled curd recipes, Canvas thermal/pH batch lab, and corporate/festive gift builder.
+
 ## [1.3.0] - 2026-12-07
 ### Added
 - **Separate Customer & Admin Login Pages (`customer-login.html`, `admin-login.html`, `auth.js`):** Isolated customer & operator sessions, SMS OTP quick-login simulation, password strength meter, forgot/reset password flow, remember mobile toggle, admin shift selector, multi-operator accounts, 3-attempt 15s lockout timer, and sign-in audit log.

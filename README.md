@@ -54,12 +54,15 @@ curd/
 ├── env.config.js                 # Browser runtime environment config (window.KUMBHA_ENV)
 ├── .env.example                  # Environment variable template
 ├── app.js                        # 60fps Canvas story renderer & storefront logic
+├── api-client.js                 # Timeout-safe REST sync client for server.mjs
+├── i18n.js                       # English / Hindi / Kannada localization switcher
 ├── reviews.js                    # Customer tasting reviews filter & publisher
 ├── recipes.js                    # Recipe filter, scaling & basket integration
 ├── quality.js                    # Canvas thermal/pH chart & batch certificate lookup
 ├── gifting.js                    # Gift hamper tier pricing & quote storage
 ├── auth.js                       # Customer & Admin login, OTP, reset, lockout & audit log
 ├── dashboards.js                 # Customer & Admin dashboard state + cross-tab sync
+├── inventory.js                  # Admin milk procurement & clay-pot stock ledger
 ├── sw.js                         # PWA Service Worker for offline shell caching
 ├── offline.html                  # Offline fallback page
 ├── server.mjs                    # Zero-dependency Node static & JSON API server

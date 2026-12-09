@@ -2,6 +2,12 @@
 
 All notable changes to the **Kumbha Dahi** web platform are documented in this file.
 
+## [1.5.0] - 2026-12-09
+### Added
+- **REST API Sync Client (`api-client.js`):** Connects storefront orders, customer tasting reviews, and admin status/ops updates to `server.mjs` when running over HTTP/HTTPS while preserving offline `localStorage` fallback.
+- **Milk Procurement & Clay-Pot Inventory Ledger (`inventory.js`, `admin.html`):** Tracks A2 milk litres, fired pot sizes (`250g`, `500g`, `1kg`), and clay lids with low-stock threshold alerts.
+- **Multi-Language Support (`i18n.js`, `index.html`):** Interactive English (`EN`), Hindi (`हिन्दी`), and Kannada (`ಕನ್ನಡ`) switcher persisted across visits.
+
 ## [1.4.0] - 2026-12-09
 ### Added
 - **PWA Offline Mode (`sw.js`, `offline.html`):** Caches the full static app shell and serves an artisanal offline page when disconnected.

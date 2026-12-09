@@ -40,6 +40,11 @@
       </nav>
 
       <div class="header-actions">
+        <select class="lang-select" id="langSwitcher" aria-label="Select language">
+          <option value="en">EN</option>
+          <option value="hi">हिन्दी</option>
+          <option value="kn">ಕನ್ನಡ</option>
+        </select>
         <button type="button" class="btn-autoplay" id="autoPlayBtn" aria-pressed="false">
           <span class="play-icon" aria-hidden="true">▶</span>
           <span class="play-label">Auto-Play Story</span>
@@ -72,14 +77,14 @@
 
         <!-- Hero Intro Overlay (Fades out smoothly as user scrolls into Clip 1) -->
         <div class="hero-intro" id="heroIntro">
-          <p class="eyebrow">Fresh Village A2 Milk · Terracotta Fired · Overnight Set</p>
-          <h1>Curd that remembers<br />the warmth of the kiln.</h1>
-          <p class="hero-sub">
+          <p class="eyebrow" data-i18n="heroEyebrow">Fresh Village A2 Milk · Terracotta Fired · Overnight Set</p>
+          <h1><span data-i18n="heroLine1">Curd that remembers</span><br /><span data-i18n="heroLine2">the warmth of the kiln.</span></h1>
+          <p class="hero-sub" data-i18n="heroSub">
             Scroll slowly to witness ten quiet moments — from bare clay and fresh milk to thick, glossy morning dahi.
           </p>
           <div class="scroll-cue">
             <span class="scroll-dot"></span>
-            <span>Scroll to begin the ritual</span>
+            <span data-i18n="scrollCue">Scroll to begin the ritual</span>
           </div>
         </div>
 
@@ -246,9 +251,9 @@
           </div>
 
           <div class="order-controls">
-            <p class="eyebrow">Reserve Tomorrow’s Morning Batch</p>
-            <h2>Choose Your Matka</h2>
-            <p class="order-lead">
+            <p class="eyebrow" data-i18n="orderEyebrow">Reserve Tomorrow’s Morning Batch</p>
+            <h2 data-i18n="orderTitle">Choose Your Matka</h2>
+            <p class="order-lead" data-i18n="orderLead">
               Set fresh tonight in fired clay, sealed at dawn, and delivered cool in reusable terracotta.
             </p>
 
@@ -333,7 +338,7 @@
                   </div>
                 </div>
               </div>
-              <button type="button" class="btn-primary" id="addToBasketBtn">Add Matka to Basket</button>
+              <button type="button" class="btn-primary" id="addToBasketBtn" data-i18n="addToBasket">Add Matka to Basket</button>
             </div>
           </div>
         </div>
@@ -638,6 +643,7 @@
 
   <script defer src="env.config.js"></script>
   <script defer src="api-client.js"></script>
+  <script defer src="i18n.js"></script>
   <script defer src="app.js"></script>
   <script defer src="reviews.js"></script>
 </body>

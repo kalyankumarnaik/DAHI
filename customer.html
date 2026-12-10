@@ -88,6 +88,22 @@
       </div>
     </section>
 
+    <!-- Loyalty Tier & Pot Return Wallet -->
+    <section class="panel" id="customerLoyaltyPanel">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Clay Coins &amp; Return Wallet</p>
+          <h2 id="loyaltyCoinsValue">0 Clay Coins</h2>
+        </div>
+        <span class="status-badge" id="loyaltyTierBadge">Clay Starter</span>
+      </div>
+      <p class="order-meta-line" id="loyaltyAvailableCredits">₹0 redeemable at checkout</p>
+      <div class="strength-track" style="height:8px;margin-bottom:0.45rem;">
+        <div class="strength-fill" id="loyaltyProgressFill" style="background:linear-gradient(90deg,#B85636,#38A8E0);width:0%;"></div>
+      </div>
+      <small id="loyaltyProgressNote" style="color:#575049;"></small>
+    </section>
+
     <!-- Orders & Saved Profile -->
     <div class="two-col-grid">
       <section class="panel">
@@ -152,5 +168,6 @@
   <script defer src="env.config.js"></script>
   <script defer src="api-client.js"></script>
   <script defer src="dashboards.js"></script>
+  <script defer src="loyalty.js"></script>
 </body>
 </html>

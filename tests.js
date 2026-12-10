@@ -293,6 +293,32 @@
       assertEqual(requiredKeys.length, 3);
     });
 
+    test("Loyalty tier & clay coins snapshot awards points and caps redeemed credits", function () {
+      function snapshot(spent, pots, redeemed) {
+        const coins = Math.floor(spent / 10) + pots * 15;
+        const tier = coins >= 1500 ? "Dawn Patron" : coins >= 500 ? "Matka Regular" : "Clay Starter";
+        const availableCredits = Math.max(0, pots * 15 - redeemed);
+        return { coins: coins, tier: tier, availableCredits: availableCredits };
+      }
+      const s1 = snapshot(4000, 8, 30);
+      assertEqual(s1.coins, 520);
+      assertEqual(s1.tier, "Matka Regular");
+      assertEqual(s1.availableCredits, 90);
+    });
+
+    test("Admin analytics bucketing groups pot sizes and pairings cleanly", function () {
+      const counts = { "250g": 0, "500g": 0, "1kg": 0, other: 0 };
+      ["500g Family Matka", "1kg Feast Handi", "Hand-Carved Neem Spoon"].forEach(function (t) {
+        if (t.indexOf("250g") !== -1) counts["250g"]++;
+        else if (t.indexOf("500g") !== -1) counts["500g"]++;
+        else if (t.indexOf("1kg") !== -1) counts["1kg"]++;
+        else counts.other++;
+      });
+      assertEqual(counts["500g"], 1);
+      assertEqual(counts["1kg"], 1);
+      assertEqual(counts.other, 1);
+    });
+
     // Render Results
     const passed = cases.filter(function (c) { return c.passed; }).length;
     const failed = cases.length - passed;

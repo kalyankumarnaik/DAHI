@@ -522,6 +522,10 @@
         <button type="button" id="applyPromoBtn">Apply</button>
       </div>
       <p class="promo-feedback" id="promoFeedback" role="status"></p>
+      <label class="credit-redeem-row" id="usePotCreditRow" hidden>
+        <input type="checkbox" id="usePotCreditCheck" />
+        <span id="availableCreditLabel">Apply ₹0 clay pot credit</span>
+      </label>
       <div class="cart-breakdown">
         <div class="cart-sub-row"><span>Subtotal</span><span id="cartSubtotal">₹0</span></div>
         <div class="cart-sub-row" id="cartDiscountRow" hidden><span>Discount</span><span id="cartDiscount">−₹0</span></div>
@@ -643,6 +647,7 @@
 
   <script defer src="env.config.js"></script>
   <script defer src="api-client.js"></script>
+  <script defer src="loyalty.js"></script>
   <script defer src="i18n.js"></script>
   <script defer src="app.js"></script>
   <script defer src="reviews.js"></script>

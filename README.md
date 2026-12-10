@@ -62,14 +62,17 @@ curd/
 ├── gifting.js                    # Gift hamper tier pricing & quote storage
 ├── auth.js                       # Customer & Admin login, OTP, reset, lockout & audit log
 ├── dashboards.js                 # Customer & Admin dashboard state + cross-tab sync
+├── loyalty.js                    # Clay Coins tier wallet & pot credit redemption
 ├── inventory.js                  # Admin milk procurement & clay-pot stock ledger
+├── analytics.js                  # Admin Canvas demand & revenue bar chart
 ├── sw.js                         # PWA Service Worker for offline shell caching
 ├── offline.html                  # Offline fallback page
 ├── server.mjs                    # Zero-dependency Node static & JSON API server
 ├── tests.html                    # Browser-based QA & unit verification suite
 ├── tests.js                      # Assertions for pricing, promos, auth, env & routing
 ├── scripts/
-│   └── sync-env.mjs              # Node script to regenerate env.config.js from .env
+│   ├── sync-env.mjs              # Node script to regenerate env.config.js from .env
+│   └── smoke-test.mjs            # End-to-end JS syntax, HTML & API smoke runner
 ├── manifest.webmanifest          # Web app manifest
 ├── robots.txt                    # Search crawler rules
 ├── sitemap.xml                   # Sitemap for storefront & portals
@@ -83,6 +86,8 @@ curd/
 ├── .gitignore                    # Standard OS, editor & build ignores
 ├── .github/
 │   ├── PULL_REQUEST_TEMPLATE.md  # Structured PR review checklist
+│   ├── workflows/
+│   │   └── ci.yml                # GitHub Actions CI running npm run smoke
 │   └── ISSUE_TEMPLATE/
 │       ├── bug_report.md         # Bug report template
 │       └── feature_request.md    # Feature request template

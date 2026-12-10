@@ -2,6 +2,12 @@
 
 All notable changes to the **Kumbha Dahi** web platform are documented in this file.
 
+## [1.6.0] - 2026-12-10
+### Added
+- **Customer Loyalty Wallet & Credit Redemption (`loyalty.js`, `customer.html`, `index.html`, `app.js`):** Tracks Clay Coins, customer tiers (`Clay Starter`, `Matka Regular`, `Dawn Patron`), and lets customers apply earned ₹15 pot-return credits in the storefront basket.
+- **Admin Demand Analytics Chart (`analytics.js`, `admin.html`):** Live HTML5 Canvas sales-mix and unit-demand bar chart across pot sizes and pairings.
+- **Automated Smoke Suite & GitHub Actions CI (`scripts/smoke-test.mjs`, `.github/workflows/ci.yml`):** Verifies all JS syntax, static page responses, and REST API order roundtrips via `npm run smoke`.
+
 ## [1.5.0] - 2026-12-09
 ### Added
 - **REST API Sync Client (`api-client.js`):** Connects storefront orders, customer tasting reviews, and admin status/ops updates to `server.mjs` when running over HTTP/HTTPS while preserving offline `localStorage` fallback.

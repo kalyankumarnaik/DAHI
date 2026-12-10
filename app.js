@@ -1365,6 +1365,9 @@
   const promoInput = document.getElementById("promoInput");
   const applyPromoBtn = document.getElementById("applyPromoBtn");
   const promoFeedback = document.getElementById("promoFeedback");
+  const usePotCreditRow = document.getElementById("usePotCreditRow");
+  const usePotCreditCheck = document.getElementById("usePotCreditCheck");
+  const availableCreditLabel = document.getElementById("availableCreditLabel");
   const proceedCheckoutBtn = document.getElementById("proceedCheckoutBtn");
 
   const modalBackdrop = document.getElementById("modalBackdrop");
@@ -1478,11 +1481,20 @@
 
     const afterDiscount = Math.max(0, subtotal - discount);
     const delivery = subtotal === 0 ? 0 : afterDiscount >= freeThreshold ? 0 : baseDeliveryFee;
+
+    let creditApplied = 0;
+    const availCredits = window.KumbhaLoyalty ? window.KumbhaLoyalty.getAvailableCredits() : 0;
+    if (usePotCreditCheck && usePotCreditCheck.checked && availCredits > 0 && afterDiscount > 0) {
+      creditApplied = Math.min(availCredits, afterDiscount + delivery);
+    }
+
     return {
       subtotal: subtotal,
-      discount: discount,
+      discount: discount + creditApplied,
+      creditApplied: creditApplied,
+      availableCredits: availCredits,
       delivery: delivery,
-      grandTotal: afterDiscount + delivery
+      grandTotal: Math.max(0, afterDiscount + delivery - creditApplied)
     };
   }
 
@@ -1525,6 +1537,14 @@
     cartCountEl.textContent = String(totalUnits);
 
     const totals = calculateTotals();
+    if (usePotCreditRow && availableCreditLabel) {
+      if (totals.availableCredits > 0) {
+        usePotCreditRow.hidden = false;
+        availableCreditLabel.textContent = "Apply ₹" + totals.availableCredits + " clay pot return credit";
+      } else {
+        usePotCreditRow.hidden = true;
+      }
+    }
     cartSubtotalEl.textContent = "₹" + totals.subtotal;
     if (totals.discount > 0) {
       cartDiscountRow.hidden = false;
@@ -1783,6 +1803,10 @@
 
     state.orders.unshift(newOrder);
     safeStorageSet(STORAGE_ORDERS_KEY, state.orders);
+    if (totals.creditApplied > 0 && window.KumbhaLoyalty) {
+      window.KumbhaLoyalty.redeemCredits(totals.creditApplied);
+      if (usePotCreditCheck) usePotCreditCheck.checked = false;
+    }
     if (window.KumbhaApi) {
       window.KumbhaApi.createOrder(newOrder);
     }
@@ -1885,6 +1909,9 @@
 
   openCartBtn.addEventListener("click", openCart);
   closeCartBtn.addEventListener("click", closeCart);
+  if (usePotCreditCheck) {
+    usePotCreditCheck.addEventListener("change", renderBasket);
+  }
   cartBackdrop.addEventListener("click", closeCart);
   closeCheckoutBtn.addEventListener("click", closeModals);
   continueShoppingBtn.addEventListener("click", closeModals);

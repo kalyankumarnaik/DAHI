@@ -396,6 +396,9 @@
       totalCountEl.textContent = String(orders.length);
       creditsEl.textContent = "₹" + returnedCount * potCreditUnit;
       spentEl.textContent = "₹" + totalSpent;
+      if (window.KumbhaLoyalty && window.KumbhaLoyalty.refresh) {
+        window.KumbhaLoyalty.refresh();
+      }
 
       // Update Live Pipeline Tracker
       const tracked = activeOrders[0] || orders[0];

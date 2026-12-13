@@ -994,6 +994,22 @@ body.lamp-theme textarea {
   color: var(--ink-muted);
 }
 
+.address-chip {
+  padding: 1rem;
+  border-radius: 14px;
+  background: var(--paper);
+  border: 1px solid var(--border);
+}
+
+.address-chip.default-addr {
+  border-color: var(--terracotta);
+  background: #fdf2ea;
+}
+
+body.lamp-theme .address-chip.default-addr {
+  background: #3a271f;
+}
+
 @media (max-width: 960px) {
   .supplier-form {
     grid-template-columns: 1fr 1fr;

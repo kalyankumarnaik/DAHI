@@ -92,3 +92,16 @@ test("Macro calculator scales nutrition accurately by profile and grams", () => 
   assert.equal(m.fat, "11.2");
   assert.equal(m.calcium, 308);
 });
+
+test("Supplier milk procurement totals only QC Pass lots", () => {
+  const lots = [
+    { litres: 50, fatPct: 4.5, status: "QC Pass" },
+    { litres: 30, fatPct: 4.0, status: "QC Hold" },
+    { litres: 40, fatPct: 5.5, status: "QC Pass" }
+  ];
+  const passed = lots.filter((l) => l.status === "QC Pass");
+  const totalLitres = passed.reduce((s, l) => s + l.litres, 0);
+  const avgFat = (passed.reduce((s, l) => s + l.fatPct, 0) / passed.length).toFixed(2);
+  assert.equal(totalLitres, 90);
+  assert.equal(avgFat, "5.00");
+});

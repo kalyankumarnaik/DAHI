@@ -124,6 +124,43 @@
       <canvas id="adminDemandChart" style="width:100%;height:230px;display:block;border-radius:14px;border:1px solid rgba(28,25,23,0.12);"></canvas>
     </section>
 
+    <!-- Morning Herd Milk Procurement -->
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">A2 Farm Intake</p>
+          <h2>Morning Herd Milk Procurement</h2>
+        </div>
+        <span class="order-meta-line" id="supplierSummaryText">0 L cleared A2 milk</span>
+      </div>
+      <form id="supplierIntakeForm" class="supplier-form">
+        <input type="text" id="supFarmName" required placeholder="Farm / Collective Name" />
+        <select id="supBreed" aria-label="Cow breed">
+          <option value="Gir A2">Gir A2</option>
+          <option value="Sahiwal A2">Sahiwal A2</option>
+        </select>
+        <input type="number" id="supLitres" min="1" step="1" required placeholder="Litres" />
+        <input type="number" id="supFatPct" min="2" max="9" step="0.1" required placeholder="Fat %" />
+        <input type="number" id="supTempC" min="1" max="15" step="0.1" required placeholder="Temp °C" />
+        <button type="submit" class="btn-primary">+ Log Milk Lot</button>
+      </form>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Lot ID</th>
+              <th>Farm</th>
+              <th>Breed</th>
+              <th>Volume</th>
+              <th>Lab QC</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="supplierLedgerBody"></tbody>
+        </table>
+      </div>
+    </section>
+
     <!-- Full Order Management Table -->
     <section class="panel">
       <div class="panel-head">
@@ -199,6 +236,7 @@
   <script defer src="inventory.js"></script>
   <script defer src="analytics.js"></script>
   <script defer src="backup.js"></script>
+  <script defer src="suppliers.js"></script>
   <script defer src="theme.js"></script>
 </body>
 </html>

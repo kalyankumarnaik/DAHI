@@ -1477,6 +1477,8 @@
       discount = Math.round(subtotal * dahi10Rate);
     } else if (state.promoCode === "MATKA50" && subtotal >= matka50Min) {
       discount = matka50Amount;
+    } else if (/^KUMBHA-\d{4}$/.test(state.promoCode) && subtotal >= 150) {
+      discount = 25;
     }
 
     const afterDiscount = Math.max(0, subtotal - discount);
@@ -1676,9 +1678,16 @@
         state.promoCode = "MATKA50";
         promoFeedback.textContent = "Applied MATKA50: ₹50 off!";
       }
+    } else if (/^KUMBHA-\d{4}$/.test(code)) {
+      if (totals.subtotal < 150) {
+        promoFeedback.textContent = "Referral codes require ₹150 minimum subtotal.";
+      } else {
+        state.promoCode = code;
+        promoFeedback.textContent = "Applied referral " + code + ": ₹25 off!";
+      }
     } else {
       state.promoCode = "";
-      promoFeedback.textContent = "Invalid code. Try DAHI10 or MATKA50.";
+      promoFeedback.textContent = "Invalid code. Try DAHI10, MATKA50, or KUMBHA-XXXX.";
     }
     renderBasket();
   });

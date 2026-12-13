@@ -38,6 +38,13 @@ test("Node API server handles health, orders CRUD, reviews, and 404s", async () 
     });
     assert.equal(createRes.status, 201);
 
+    const duplicate = await fetch(`${BASE}/api/orders`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: orderId, total: 999 })
+    });
+    assert.equal(duplicate.status, 409);
+
     const listRes = await fetch(`${BASE}/api/orders`);
     assert.equal(listRes.status, 200);
     const listData = await listRes.json();

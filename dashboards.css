@@ -935,7 +935,27 @@ body.lamp-theme textarea {
   justify-content: center;
 }
 
+.supplier-form {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr 0.8fr 0.8fr 0.8fr auto;
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+}
+
+.supplier-form input,
+.supplier-form select {
+  padding: 0.48rem 0.7rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--paper);
+  font-size: 0.84rem;
+  font-family: inherit;
+}
+
 @media (max-width: 960px) {
+  .supplier-form {
+    grid-template-columns: 1fr 1fr;
+  }
   .kpi-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

@@ -38,6 +38,23 @@ test("Node API server handles health, orders CRUD, reviews, and 404s", async () 
     });
     assert.equal(createRes.status, 201);
 
+    const missingIdRes = await fetch(`${BASE}/api/orders`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ total: 360 })
+    });
+    assert.equal(missingIdRes.status, 400, "Orders without an ID must be rejected");
+    const missingIdBody = await missingIdRes.json();
+    assert.equal(missingIdBody.error, "Missing order id");
+
+    const malformedOrderRes = await fetch(`${BASE}/api/orders`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: '{"id":'
+    });
+    assert.equal(malformedOrderRes.status, 400, "Malformed order JSON must be rejected");
+
+
     const listRes = await fetch(`${BASE}/api/orders`);
     assert.equal(listRes.status, 200);
     const listData = await listRes.json();

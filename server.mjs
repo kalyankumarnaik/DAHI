@@ -77,6 +77,9 @@ const server = http.createServer(async (req, res) => {
       const body = await parseJsonBody(req);
       if (!body || !body.id) return sendJson(res, 400, { error: "Missing order id" });
       const store = readStore();
+      if ((store.orders || []).some((order) => order.id === body.id)) {
+        return sendJson(res, 409, { error: "Order id already exists" });
+      }
       store.orders = [body, ...(store.orders || [])];
       writeStore(store);
       return sendJson(res, 201, { order: body });

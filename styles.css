@@ -69,6 +69,25 @@ body.lamp-theme .opt-btn.selected {
   left: 0;
 }
 
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--sky-blue);
+  outline-offset: 2px;
+}
+
+kbd {
+  display: inline-block;
+  padding: 0.12rem 0.45rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--paper);
+  font-family: monospace;
+  font-size: 0.84rem;
+}
+
 /* Header */
 .site-header {
   position: fixed;

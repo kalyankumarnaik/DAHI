@@ -102,7 +102,8 @@ curd/
 ├── .github/
 │   ├── PULL_REQUEST_TEMPLATE.md  # Structured PR review checklist
 │   ├── workflows/
-│   │   └── ci.yml                # GitHub Actions CI running npm run smoke
+│   │   ├── ci.yml                # GitHub Actions CI running npm run smoke & npm test
+│   │   └── pages.yml             # GitHub Pages automated deployment workflow
 │   └── ISSUE_TEMPLATE/
 │       ├── bug_report.md         # Bug report template
 │       └── feature_request.md    # Feature request template

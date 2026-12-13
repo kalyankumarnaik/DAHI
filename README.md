@@ -56,6 +56,8 @@ curd/
 ├── app.js                        # 60fps Canvas story renderer & storefront logic
 ├── api-client.js                 # Timeout-safe REST sync client for server.mjs
 ├── i18n.js                       # English / Hindi / Kannada localization switcher
+├── theme.js                      # Warm Evening Lamp / Daylight theme toggle
+├── macros.js                     # Interactive A2 protein & probiotic macro calculator
 ├── reviews.js                    # Customer tasting reviews filter & publisher
 ├── recipes.js                    # Recipe filter, scaling & basket integration
 ├── quality.js                    # Canvas thermal/pH chart & batch certificate lookup
@@ -63,8 +65,10 @@ curd/
 ├── auth.js                       # Customer & Admin login, OTP, reset, lockout & audit log
 ├── dashboards.js                 # Customer & Admin dashboard state + cross-tab sync
 ├── loyalty.js                    # Clay Coins tier wallet & pot credit redemption
+├── referrals.js                  # Customer referral code generator & ₹25 invite reward
 ├── inventory.js                  # Admin milk procurement & clay-pot stock ledger
 ├── analytics.js                  # Admin Canvas demand & revenue bar chart
+├── backup.js                     # Admin JSON snapshot export & schema-validated restore
 ├── sw.js                         # PWA Service Worker for offline shell caching
 ├── offline.html                  # Offline fallback page
 ├── server.mjs                    # Zero-dependency Node static & JSON API server

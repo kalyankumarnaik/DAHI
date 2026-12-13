@@ -2,6 +2,13 @@
 
 All notable changes to the **Kumbha Dahi** web platform are documented in this file.
 
+## [1.7.0] - 2026-12-13
+### Added
+- **Customer Referral Program (`referrals.js`, `customer.html`, `app.js`):** Deterministic `KUMBHA-XXXX` invite codes, clipboard share helper, and ₹25 referral discount in storefront checkout.
+- **Protein & Probiotic Macro Calculator (`macros.js`, `index.html`, `styles.css`):** Live serving slider (`50g–500g`) and milk-profile selector computing kcal, A2 protein, milk fat, and calcium.
+- **Admin JSON Backup & Restore (`backup.js`, `admin.html`):** Full JSON snapshot download (`orders`, `inventory`, `reviews`, `gifts`) and schema-validated restore.
+- **Warm Evening Lamp Theme (`theme.js`, `styles.css`, `dashboards.css`):** Cross-tab synchronized `🌙 Lamp` / `☀️ Day` theme toggle across storefront and dashboards.
+
 ## [1.6.0] - 2026-12-10
 ### Added
 - **Customer Loyalty Wallet & Credit Redemption (`loyalty.js`, `customer.html`, `index.html`, `app.js`):** Tracks Clay Coins, customer tiers (`Clay Starter`, `Matka Regular`, `Dawn Patron`), and lets customers apply earned ₹15 pot-return credits in the storefront basket.

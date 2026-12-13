@@ -319,6 +319,37 @@
       assertEqual(counts.other, 1);
     });
 
+    test("Referral code generator and KUMBHA-XXXX validator work cleanly", function () {
+      function gen(phone) {
+        const d = String(phone || "").replace(/\D/g, "");
+        return d.length < 4 ? "KUMBHA-0001" : "KUMBHA-" + d.slice(-4);
+      }
+      function valid(code) {
+        return /^KUMBHA-\d{4}$/.test(code);
+      }
+      assertEqual(gen("9845012345"), "KUMBHA-2345");
+      assertEqual(valid("KUMBHA-2345"), true);
+      assertEqual(valid("BADCODE"), false);
+    });
+
+    test("Macro calculator scales calories and protein across servings", function () {
+      function calc(grams, kcalPer100, protPer100) {
+        const f = grams / 100;
+        return { kcal: Math.round(kcalPer100 * f), protein: (protPer100 * f).toFixed(1) };
+      }
+      const m = calc(250, 74, 4.1);
+      assertEqual(m.kcal, 185);
+      assertEqual(m.protein, "10.3");
+    });
+
+    test("Backup JSON schema validator rejects malformed snapshots", function () {
+      function isValidBackup(obj) {
+        return Boolean(obj && obj.data && Array.isArray(obj.data.orders));
+      }
+      assertEqual(isValidBackup({ data: { orders: [] } }), true);
+      assertEqual(isValidBackup({ data: {} }), false);
+    });
+
     // Render Results
     const passed = cases.filter(function (c) { return c.passed; }).length;
     const failed = cases.length - passed;

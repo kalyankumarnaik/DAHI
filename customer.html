@@ -104,6 +104,22 @@
       <small id="loyaltyProgressNote" style="color:#575049;"></small>
     </section>
 
+    <!-- Customer Referral Invite Panel -->
+    <section class="panel" id="customerReferralPanel">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Share Morning Curd</p>
+          <h2>Refer a Friend · Give ₹25, Get ₹25</h2>
+        </div>
+        <span class="status-badge" id="referralCodeDisplay">KUMBHA-0001</span>
+      </div>
+      <p class="order-meta-line" id="referralStatsText">0 friend(s) invited · ₹0 referral bonus unlocked</p>
+      <div class="hero-actions" style="align-items:center;">
+        <button type="button" class="btn-secondary" id="copyReferralBtn">Copy Invite Code</button>
+        <small id="referralCopyStatus" style="color:#166534;font-weight:600;"></small>
+      </div>
+    </section>
+
     <!-- Orders & Saved Profile -->
     <div class="two-col-grid">
       <section class="panel">
@@ -169,5 +185,6 @@
   <script defer src="api-client.js"></script>
   <script defer src="dashboards.js"></script>
   <script defer src="loyalty.js"></script>
+  <script defer src="referrals.js"></script>
 </body>
 </html>

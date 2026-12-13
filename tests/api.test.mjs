@@ -30,6 +30,12 @@ test("Node API server handles health, orders CRUD, reviews, and 404s", async () 
     }
     assert.equal(healthy, true, "Server failed health check");
 
+    for (const privatePath of ["/.env", "/.git/config", "/data/store.json", "/server.mjs", "/package.json", "/tests/api.test.mjs"]) {
+      const response = await fetch(`${BASE}${privatePath}`);
+      assert.equal(response.status, 403, privatePath);
+    }
+    assert.equal((await fetch(`${BASE}/index.html`)).status, 200);
+
     const orderId = "KD-TEST-8844";
     const createRes = await fetch(`${BASE}/api/orders`, {
       method: "POST",

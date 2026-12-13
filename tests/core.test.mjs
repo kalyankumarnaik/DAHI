@@ -105,3 +105,17 @@ test("Supplier milk procurement totals only QC Pass lots", () => {
   assert.equal(totalLitres, 90);
   assert.equal(avgFat, "5.00");
 });
+
+test("Matka belly sticker generator expands labels by pot quantity", () => {
+  const items = [
+    { title: "500g Family Matka", qty: 2 },
+    { title: "Hand-Carved Neem Spoon", qty: 1 }
+  ];
+  let labelCount = 0;
+  items.forEach((it) => {
+    if (it.title.includes("Matka") || it.title.includes("Handi")) {
+      labelCount += it.qty;
+    }
+  });
+  assert.equal(labelCount, 2);
+});

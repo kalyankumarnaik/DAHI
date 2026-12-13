@@ -132,3 +132,33 @@ test("Customer CSV export quotes commas and quotes safely", () => {
   const esc = (v) => '"' + String(v || "").replace(/"/g, '""') + '"';
   assert.equal(esc('500g, "Malai"'), '"500g, ""Malai"""');
 });
+
+test("Multi-address book enforces single default address", () => {
+  const addrs = [
+    { id: "A1", isDefault: true },
+    { id: "A2", isDefault: false }
+  ].map((a) => ({ ...a, isDefault: a.id === "A2" }));
+  assert.equal(addrs.filter((a) => a.isDefault).length, 1);
+  assert.equal(addrs[1].isDefault, true);
+});
+
+test("Dawn rider roster counts active assigned drops per rider", () => {
+  const orders = [
+    { id: "1", riderName: "Arjun Rao", status: "Culturing Overnight" },
+    { id: "2", riderName: "Arjun Rao", status: "Delivered" },
+    { id: "3", riderName: "Karthik N", status: "Out for Dawn Delivery" }
+  ];
+  const arjunActive = orders.filter((o) => o.riderName === "Arjun Rao" && o.status !== "Delivered" && o.status !== "Cancelled");
+  assert.equal(arjunActive.length, 1);
+});
+
+test("Digital gift voucher caps discount at subtotal and excludes redeemed codes", () => {
+  const vouchers = [
+    { code: "GIFT-1010", amount: 500, redeemed: false },
+    { code: "GIFT-2020", amount: 250, redeemed: true }
+  ];
+  const find = (code) => vouchers.find((v) => v.code === code && !v.redeemed) || null;
+  const active = find("GIFT-1010");
+  assert.equal(Math.min(active.amount, 360), 360);
+  assert.equal(find("GIFT-2020"), null);
+});

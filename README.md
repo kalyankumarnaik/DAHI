@@ -63,13 +63,16 @@ curd/
 ├── recipes.js                    # Recipe filter, scaling & basket integration
 ├── quality.js                    # Canvas thermal/pH chart & batch certificate lookup
 ├── gifting.js                    # Gift hamper tier pricing & quote storage
+├── vouchers.js                   # Digital GIFT-XXXX voucher issuer & checkout redemption
 ├── auth.js                       # Customer & Admin login, OTP, reset, lockout & audit log
 ├── dashboards.js                 # Customer & Admin dashboard state + cross-tab sync
+├── addresses.js                  # Customer multi-address book & checkout prefill sync
 ├── loyalty.js                    # Clay Coins tier wallet & pot credit redemption
 ├── referrals.js                  # Customer referral code generator & ₹25 invite reward
 ├── care-guide.js                 # Customer clay-pot care tips & personal CSV export
 ├── inventory.js                  # Admin milk procurement & clay-pot stock ledger
 ├── suppliers.js                  # Morning herd milk procurement & QC pass/hold log
+├── riders.js                     # Dawn rider roster & active order assignment
 ├── stickers.js                   # Printable matka belly sticker label generator
 ├── notifications.js              # Dawn WhatsApp / SMS customer notification composer
 ├── analytics.js                  # Admin Canvas demand & revenue bar chart

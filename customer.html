@@ -181,6 +181,27 @@
       </div>
       <div class="care-accordion" id="careGuideList"></div>
     </section>
+
+    <!-- Multi-Address Book -->
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Quick Switch</p>
+          <h2>Saved Delivery Address Book</h2>
+        </div>
+      </div>
+      <form id="addressBookForm" class="supplier-form" style="grid-template-columns:1fr 2fr 1fr auto;">
+        <select id="addrLabel" aria-label="Address label">
+          <option value="Home">Home</option>
+          <option value="Office">Office</option>
+          <option value="Parents">Parents</option>
+        </select>
+        <input type="text" id="addrStreet" required placeholder="House No., Street, Landmark" />
+        <input type="text" id="addrPincode" maxlength="6" required placeholder="6-digit Pincode" />
+        <button type="submit" class="btn-primary">+ Save Address</button>
+      </form>
+      <div class="batch-grid" id="addressBookList"></div>
+    </section>
   </main>
 
   <!-- Receipt Modal -->
@@ -200,6 +221,7 @@
   <script defer src="loyalty.js"></script>
   <script defer src="referrals.js"></script>
   <script defer src="care-guide.js"></script>
+  <script defer src="addresses.js"></script>
   <script defer src="theme.js"></script>
 </body>
 </html>

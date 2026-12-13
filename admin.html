@@ -173,6 +173,27 @@
       <div class="batch-grid" id="stickerPreviewGrid"></div>
     </section>
 
+    <!-- Dawn Notification Composer -->
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">WhatsApp &amp; SMS Dispatch</p>
+          <h2>Customer Dawn Notification Composer</h2>
+        </div>
+        <small id="notifCopyStatus" style="color:#166534;font-weight:600;"></small>
+      </div>
+      <div class="notif-controls">
+        <select id="notifOrderSelect" class="filter-select" aria-label="Select order"></select>
+        <select id="notifStageSelect" class="filter-select" aria-label="Select notification template">
+          <option value="culturing">10:00 PM Culturing Started</option>
+          <option value="dispatch">Out for Dawn Delivery</option>
+          <option value="delivered">Delivered &amp; Pot Return Credit</option>
+        </select>
+        <button type="button" class="btn-primary" id="copyNotifBtn">Copy Message</button>
+      </div>
+      <textarea id="notifPreviewText" class="notif-preview-box" rows="3" readonly aria-label="Generated customer notification"></textarea>
+    </section>
+
     <!-- Full Order Management Table -->
     <section class="panel">
       <div class="panel-head">
@@ -250,6 +271,7 @@
   <script defer src="backup.js"></script>
   <script defer src="suppliers.js"></script>
   <script defer src="stickers.js"></script>
+  <script defer src="notifications.js"></script>
   <script defer src="theme.js"></script>
 </body>
 </html>

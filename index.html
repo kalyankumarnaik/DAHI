@@ -511,6 +511,7 @@
         <a href="admin-login.html">Admin Login</a>
         <a href="tests.html">QA Suite</a>
         <a href="#faq">Nutrition &amp; FAQ</a>
+        <a href="#shortcuts" id="openShortcutsBtn">Shortcuts (?)</a>
         <a href="#story-start" id="replayTopBtn">Replay Scroll Story ↑</a>
       </div>
     </div>
@@ -652,6 +653,24 @@
     </div>
   </section>
 
+  <!-- Keyboard Shortcuts Modal -->
+  <section class="modal-dialog" id="shortcutsModal" role="dialog" aria-modal="true" aria-labelledby="shortcutsModalTitle" hidden>
+    <div class="modal-header">
+      <div>
+        <p class="eyebrow">Accessibility &amp; Navigation</p>
+        <h3 id="shortcutsModalTitle">Keyboard Shortcuts</h3>
+      </div>
+      <button type="button" class="icon-close" id="closeShortcutsBtn" aria-label="Close shortcuts">✕</button>
+    </div>
+    <dl class="nutrition-list" style="margin-top:0;">
+      <div><dt>Jump to Order Matka</dt><dd><kbd>/</kbd></dd></div>
+      <div><dt>Open Basket Drawer</dt><dd><kbd>B</kbd></dd></div>
+      <div><dt>Toggle Day / Lamp Theme</dt><dd><kbd>T</kbd></dd></div>
+      <div><dt>Show / Hide Shortcuts</dt><dd><kbd>?</kbd></dd></div>
+      <div><dt>Close Modals &amp; Drawers</dt><dd><kbd>Esc</kbd></dd></div>
+    </dl>
+  </section>
+
   <!-- Toast Notification -->
   <div class="toast-banner" id="toastBanner" role="status" aria-live="polite" hidden></div>
 
@@ -664,5 +683,6 @@
   <script defer src="app.js"></script>
   <script defer src="macros.js"></script>
   <script defer src="reviews.js"></script>
+  <script defer src="shortcuts.js"></script>
 </body>
 </html>

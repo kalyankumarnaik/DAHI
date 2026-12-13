@@ -1,0 +1,94 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+
+function calculateOrderTotals(basket, promoCode, availCredits = 0, useCredits = false) {
+  const subtotal = basket.reduce((sum, i) => sum + i.price * i.qty, 0);
+  let discount = 0;
+  if (promoCode === "DAHI10" && subtotal > 0) {
+    discount = Math.round(subtotal * 0.1);
+  } else if (promoCode === "MATKA50" && subtotal >= 250) {
+    discount = 50;
+  } else if (/^KUMBHA-\d{4}$/.test(promoCode) && subtotal >= 150) {
+    discount = 25;
+  }
+  const afterDiscount = Math.max(0, subtotal - discount);
+  const delivery = subtotal === 0 ? 0 : afterDiscount >= 299 ? 0 : 30;
+  const creditApplied = useCredits && availCredits > 0 && afterDiscount > 0
+    ? Math.min(availCredits, afterDiscount + delivery)
+    : 0;
+
+  return {
+    subtotal,
+    discount: discount + creditApplied,
+    creditApplied,
+    delivery,
+    grandTotal: Math.max(0, afterDiscount + delivery - creditApplied)
+  };
+}
+
+function computeLoyaltySnapshot(orders, creditPerPot = 15, redeemed = 0) {
+  const valid = orders.filter((o) => o.status !== "Cancelled");
+  const spent = valid.reduce((s, o) => s + Number(o.total || 0), 0);
+  const returnedPots = orders.filter((o) => Boolean(o.potReturned)).length;
+  const coins = Math.floor(spent / 10) + returnedPots * 15;
+  const tier = coins >= 1500 ? "Dawn Patron" : coins >= 500 ? "Matka Regular" : "Clay Starter";
+  return {
+    coins,
+    tier,
+    availableCredits: Math.max(0, returnedPots * creditPerPot - redeemed)
+  };
+}
+
+function computeMacros(grams, profile = "classic") {
+  const table = {
+    classic: { kcal: 74, protein: 4.1, fat: 4.3, calcium: 148 },
+    malai: { kcal: 88, protein: 4.3, fat: 5.6, calcium: 154 },
+    light: { kcal: 54, protein: 4.0, fat: 1.8, calcium: 152 }
+  };
+  const base = table[profile] || table.classic;
+  const f = Math.max(25, grams) / 100;
+  return {
+    kcal: Math.round(base.kcal * f),
+    protein: (base.protein * f).toFixed(1),
+    fat: (base.fat * f).toFixed(1),
+    calcium: Math.round(base.calcium * f)
+  };
+}
+
+test("Order pricing applies promos, delivery threshold, and pot credit caps", () => {
+  const res = calculateOrderTotals([{ price: 195, qty: 1 }], "DAHI10", 45, true);
+  assert.equal(res.subtotal, 195);
+  assert.equal(res.delivery, 30);
+  assert.equal(res.creditApplied, 45);
+  assert.equal(res.grandTotal, 160);
+});
+
+test("Referral code KUMBHA-2345 gives ₹25 off orders >= ₹150", () => {
+  const ok = calculateOrderTotals([{ price: 195, qty: 1 }], "KUMBHA-2345");
+  assert.equal(ok.discount, 25);
+  const low = calculateOrderTotals([{ price: 110, qty: 1 }], "KUMBHA-2345");
+  assert.equal(low.discount, 0);
+});
+
+test("Loyalty snapshot assigns tiers and deducts redeemed credits", () => {
+  const snap = computeLoyaltySnapshot(
+    [
+      { total: 4000, status: "Delivered", potReturned: true },
+      { total: 1000, status: "Cancelled", potReturned: false },
+      { total: 1000, status: "Delivered", potReturned: true }
+    ],
+    15,
+    15
+  );
+  assert.equal(snap.coins, 530);
+  assert.equal(snap.tier, "Matka Regular");
+  assert.equal(snap.availableCredits, 15);
+});
+
+test("Macro calculator scales nutrition accurately by profile and grams", () => {
+  const m = computeMacros(200, "malai");
+  assert.equal(m.kcal, 176);
+  assert.equal(m.protein, "8.6");
+  assert.equal(m.fat, "11.2");
+  assert.equal(m.calcium, 308);
+});

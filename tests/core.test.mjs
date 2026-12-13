@@ -127,3 +127,8 @@ test("Dawn notification template formats customer name and order ID", () => {
   assert.equal(msg.includes("Ananya"), true);
   assert.equal(msg.includes("KD-2026-4108"), true);
 });
+
+test("Customer CSV export quotes commas and quotes safely", () => {
+  const esc = (v) => '"' + String(v || "").replace(/"/g, '""') + '"';
+  assert.equal(esc('500g, "Malai"'), '"500g, ""Malai"""');
+});

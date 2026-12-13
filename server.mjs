@@ -119,8 +119,9 @@ const server = http.createServer(async (req, res) => {
 
   // Static File Serving
   const requested = pathname === "/" ? "/index.html" : pathname;
-  const safePath = path.normalize(path.join(ROOT, requested));
-  if (!safePath.startsWith(ROOT)) {
+  const publicAsset = /^\/[a-zA-Z0-9_-]+\.(?:html|css|js|webmanifest|xml|txt|png|jpg|svg)$/.test(requested);
+  const safePath = path.resolve(ROOT, "." + requested);
+  if (!publicAsset || path.dirname(safePath) !== ROOT) {
     res.writeHead(403);
     return res.end("Forbidden");
   }

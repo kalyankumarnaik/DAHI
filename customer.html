@@ -126,6 +126,7 @@
       <section class="panel">
         <div class="panel-head">
           <h2>Your Orders</h2>
+          <button type="button" class="btn-secondary" id="custExportCsvBtn">Export CSV</button>
         </div>
         <div class="toolbar">
           <input type="search" class="search-input" id="custSearchInput" placeholder="Search by Order ID, item, or address..." />
@@ -169,6 +170,17 @@
         </form>
       </aside>
     </div>
+
+    <!-- Clay Pot Care Guide -->
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Porous Terracotta Care</p>
+          <h2>Keeping Your Matka &amp; Curd Fresh</h2>
+        </div>
+      </div>
+      <div class="care-accordion" id="careGuideList"></div>
+    </section>
   </main>
 
   <!-- Receipt Modal -->
@@ -187,6 +199,7 @@
   <script defer src="dashboards.js"></script>
   <script defer src="loyalty.js"></script>
   <script defer src="referrals.js"></script>
+  <script defer src="care-guide.js"></script>
   <script defer src="theme.js"></script>
 </body>
 </html>

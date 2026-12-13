@@ -451,11 +451,20 @@
           <p class="eyebrow">Pure Batch Transparency</p>
           <h2>Nutrition &amp; Live Cultures</h2>
           <p class="order-lead">Every matka is cultured fresh nightly from A2 Gir &amp; Sahiwal milk with zero milk powder, gums, or stabilizers.</p>
+          <div class="macro-controls">
+            <label for="macroServingSlider">Serving: <strong id="macroServingVal">100g Matka Curd</strong></label>
+            <input type="range" id="macroServingSlider" min="50" max="500" step="25" value="100" />
+            <select id="macroProfileSelect" aria-label="Select curd milk profile">
+              <option value="classic">Classic A2 Whole</option>
+              <option value="malai">Malai-Rich Top</option>
+              <option value="light">Light Skimmed Set</option>
+            </select>
+          </div>
           <dl class="nutrition-list">
-            <div><dt>Serving Size</dt><dd>100g Matka Curd</dd></div>
-            <div><dt>Energy</dt><dd>74 kcal</dd></div>
-            <div><dt>A2 Milk Protein</dt><dd>4.1 g</dd></div>
-            <div><dt>Natural Milk Fat</dt><dd>4.3 g (Classic) / 5.6 g (Malai)</dd></div>
+            <div><dt>Energy</dt><dd id="macroKcalVal">74 kcal</dd></div>
+            <div><dt>A2 Milk Protein</dt><dd id="macroProteinVal">4.1 g</dd></div>
+            <div><dt>Natural Milk Fat</dt><dd id="macroFatVal">4.3 g</dd></div>
+            <div><dt>Bioavailable Calcium</dt><dd id="macroCalciumVal">148 mg</dd></div>
             <div><dt>Live Probiotic Count</dt><dd>10⁸+ CFU / g at dawn</dd></div>
             <div><dt>Shelf Life</dt><dd>4 days refrigerated (2°C – 5°C)</dd></div>
           </dl>
@@ -651,6 +660,7 @@
   <script defer src="referrals.js"></script>
   <script defer src="i18n.js"></script>
   <script defer src="app.js"></script>
+  <script defer src="macros.js"></script>
   <script defer src="reviews.js"></script>
 </body>
 </html>

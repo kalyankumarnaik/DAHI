@@ -194,6 +194,22 @@
       <textarea id="notifPreviewText" class="notif-preview-box" rows="3" readonly aria-label="Generated customer notification"></textarea>
     </section>
 
+    <!-- Dawn Rider Roster & Assignment -->
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Morning Fleet</p>
+          <h2>Dawn Rider Assignment &amp; Roster</h2>
+        </div>
+      </div>
+      <form id="riderAssignForm" class="notif-controls">
+        <select id="riderOrderSelect" class="filter-select" aria-label="Select active order"></select>
+        <select id="riderNameSelect" class="filter-select" aria-label="Select rider"></select>
+        <button type="submit" class="btn-primary">Assign Rider</button>
+      </form>
+      <div class="batch-grid" id="riderRosterGrid"></div>
+    </section>
+
     <!-- Full Order Management Table -->
     <section class="panel">
       <div class="panel-head">
@@ -272,6 +288,7 @@
   <script defer src="suppliers.js"></script>
   <script defer src="stickers.js"></script>
   <script defer src="notifications.js"></script>
+  <script defer src="riders.js"></script>
   <script defer src="theme.js"></script>
 </body>
 </html>

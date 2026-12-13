@@ -9,6 +9,7 @@
     "server": "node server.mjs",
     "env:sync": "node scripts/sync-env.mjs",
     "smoke": "node scripts/smoke-test.mjs",
+    "test": "node --test tests/*.test.mjs",
     "test:info": "echo Open tests.html in your browser to run the interactive QA suite"
   },
   "keywords": [

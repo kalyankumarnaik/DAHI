@@ -41,6 +41,9 @@
       </div>
       <div class="hero-actions">
         <button type="button" class="btn-secondary" id="adminSeedBtn">Load Sample Orders</button>
+        <button type="button" class="btn-secondary" id="exportBackupBtn">Backup JSON</button>
+        <button type="button" class="btn-secondary" id="restoreBackupBtn">Restore JSON</button>
+        <input type="file" id="restoreBackupInput" accept="application/json,.json" hidden />
         <button type="button" class="btn-primary" id="exportCsvBtn">Export Orders CSV</button>
       </div>
     </div>
@@ -194,5 +197,6 @@
   <script defer src="dashboards.js"></script>
   <script defer src="inventory.js"></script>
   <script defer src="analytics.js"></script>
+  <script defer src="backup.js"></script>
 </body>
 </html>

@@ -2,6 +2,12 @@
 
 All notable changes to the **Kumbha Dahi** web platform are documented in this file.
 
+## [1.9.0] - 2026-12-13
+### Added
+- **Multi-Address Book (`addresses.js`, `customer.html`):** Save multiple labeled delivery addresses (`Home`, `Office`, `Parents`) and sync the default selection to storefront checkout.
+- **Dawn Rider Roster & Assignment (`riders.js`, `admin.html`):** Assign active morning drops across zone riders (`Arjun Rao`, `Karthik N`, `Suresh M`).
+- **Digital Gift Vouchers (`vouchers.js`, `gifting.html`, `app.js`):** Issue ₹250 / ₹500 `GIFT-XXXX` vouchers and redeem them inside the storefront basket.
+
 ## [1.8.0] - 2026-12-13
 ### Added
 - **Node Test Suite (`tests/core.test.mjs`, `tests/api.test.mjs`, `npm test`):** Automated unit & HTTP API integration tests running in CI alongside `npm run smoke`.

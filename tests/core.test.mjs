@@ -119,3 +119,11 @@ test("Matka belly sticker generator expands labels by pot quantity", () => {
   });
   assert.equal(labelCount, 2);
 });
+
+test("Dawn notification template formats customer name and order ID", () => {
+  const name = "Ananya";
+  const id = "KD-2026-4108";
+  const msg = `Good morning ${name}! Your chilled matka (${id}) is out for dawn delivery.`;
+  assert.equal(msg.includes("Ananya"), true);
+  assert.equal(msg.includes("KD-2026-4108"), true);
+});

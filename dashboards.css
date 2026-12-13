@@ -33,6 +33,25 @@ body {
   line-height: 1.5;
 }
 
+body.lamp-theme {
+  --paper: #1b1714;
+  --paper-deep: #241e1a;
+  --cream: #29221d;
+  --ink: #f4ede2;
+  --ink-muted: #c2b6a6;
+  --border: rgba(244, 237, 226, 0.14);
+}
+
+body.lamp-theme .dash-header {
+  background: rgba(27, 23, 20, 0.9);
+}
+
+body.lamp-theme input,
+body.lamp-theme select,
+body.lamp-theme textarea {
+  color: var(--ink);
+}
+
 .dash-header {
   position: sticky;
   top: 0;

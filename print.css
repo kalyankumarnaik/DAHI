@@ -39,4 +39,11 @@
   .admin-table {
     font-size: 9.5pt;
   }
+
+  .sticker-card {
+    border: 1.5px dashed #333333 !important;
+    padding: 0.75rem !important;
+    page-break-inside: avoid;
+    background: #ffffff !important;
+  }
 }

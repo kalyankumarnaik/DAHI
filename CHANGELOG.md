@@ -2,6 +2,10 @@
 
 All notable changes to the **Kumbha Dahi** web platform are documented in this file.
 
+## [1.10.0] - 2026-12-13
+### Added
+- **GitHub Pages Deployment Workflow (`.github/workflows/pages.yml`):** Automated static deployment on pushes to `main` using `actions/deploy-pages@v4`.
+
 ## [1.9.0] - 2026-12-13
 ### Added
 - **Multi-Address Book (`addresses.js`, `customer.html`):** Save multiple labeled delivery addresses (`Home`, `Office`, `Parents`) and sync the default selection to storefront checkout.

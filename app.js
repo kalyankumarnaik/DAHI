@@ -1473,12 +1473,15 @@
     }, 0);
 
     let discount = 0;
+    const activeVoucher = window.KumbhaVouchers ? window.KumbhaVouchers.findActiveVoucher(state.promoCode) : null;
     if (state.promoCode === "DAHI10" && subtotal > 0) {
       discount = Math.round(subtotal * dahi10Rate);
     } else if (state.promoCode === "MATKA50" && subtotal >= matka50Min) {
       discount = matka50Amount;
     } else if (/^KUMBHA-\d{4}$/.test(state.promoCode) && subtotal >= 150) {
       discount = 25;
+    } else if (activeVoucher && subtotal > 0) {
+      discount = Math.min(activeVoucher.amount, subtotal);
     }
 
     const afterDiscount = Math.max(0, subtotal - discount);
@@ -1685,9 +1688,13 @@
         state.promoCode = code;
         promoFeedback.textContent = "Applied referral " + code + ": ₹25 off!";
       }
+    } else if (window.KumbhaVouchers && window.KumbhaVouchers.findActiveVoucher(code)) {
+      const v = window.KumbhaVouchers.findActiveVoucher(code);
+      state.promoCode = code;
+      promoFeedback.textContent = "Applied gift voucher " + code + ": up to ₹" + v.amount + " off!";
     } else {
       state.promoCode = "";
-      promoFeedback.textContent = "Invalid code. Try DAHI10, MATKA50, or KUMBHA-XXXX.";
+      promoFeedback.textContent = "Invalid code. Try DAHI10, MATKA50, KUMBHA-XXXX, or GIFT-XXXX.";
     }
     renderBasket();
   });
@@ -1815,6 +1822,9 @@
     if (totals.creditApplied > 0 && window.KumbhaLoyalty) {
       window.KumbhaLoyalty.redeemCredits(totals.creditApplied);
       if (usePotCreditCheck) usePotCreditCheck.checked = false;
+    }
+    if (window.KumbhaVouchers && /^GIFT-\d{4}$/.test(state.promoCode)) {
+      window.KumbhaVouchers.markVoucherRedeemed(state.promoCode);
     }
     if (window.KumbhaApi) {
       window.KumbhaApi.createOrder(newOrder);

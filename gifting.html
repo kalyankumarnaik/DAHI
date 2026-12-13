@@ -119,10 +119,31 @@
         </section>
       </aside>
     </div>
+
+    <!-- Digital Gift Voucher Generator -->
+    <section class="panel" style="margin-top:2rem;">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Instant Morning Treat</p>
+          <h2>Digital Gift Voucher Generator</h2>
+        </div>
+        <span class="order-meta-line">Redeemable inside the Storefront Basket</span>
+      </div>
+      <form id="voucherForm" class="supplier-form" style="grid-template-columns:2fr 1fr auto;">
+        <input type="text" id="voucherRecipient" required placeholder="Recipient Name (e.g. Priya Sharma)" />
+        <select id="voucherAmount" aria-label="Voucher amount">
+          <option value="250">₹250 Morning Voucher</option>
+          <option value="500">₹500 Family Voucher</option>
+        </select>
+        <button type="submit" class="btn-primary">Issue GIFT-XXXX</button>
+      </form>
+      <div class="batch-grid" id="voucherList"></div>
+    </section>
   </main>
 
   <div class="toast" id="dashToast" hidden></div>
   <script defer src="env.config.js"></script>
   <script defer src="gifting.js"></script>
+  <script defer src="vouchers.js"></script>
 </body>
 </html>

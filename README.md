@@ -57,6 +57,7 @@ curd/
 ├── api-client.js                 # Timeout-safe REST sync client for server.mjs
 ├── i18n.js                       # English / Hindi / Kannada localization switcher
 ├── theme.js                      # Warm Evening Lamp / Daylight theme toggle
+├── shortcuts.js                  # Storefront keyboard shortcuts & modal guide
 ├── macros.js                     # Interactive A2 protein & probiotic macro calculator
 ├── reviews.js                    # Customer tasting reviews filter & publisher
 ├── recipes.js                    # Recipe filter, scaling & basket integration
@@ -66,7 +67,11 @@ curd/
 ├── dashboards.js                 # Customer & Admin dashboard state + cross-tab sync
 ├── loyalty.js                    # Clay Coins tier wallet & pot credit redemption
 ├── referrals.js                  # Customer referral code generator & ₹25 invite reward
+├── care-guide.js                 # Customer clay-pot care tips & personal CSV export
 ├── inventory.js                  # Admin milk procurement & clay-pot stock ledger
+├── suppliers.js                  # Morning herd milk procurement & QC pass/hold log
+├── stickers.js                   # Printable matka belly sticker label generator
+├── notifications.js              # Dawn WhatsApp / SMS customer notification composer
 ├── analytics.js                  # Admin Canvas demand & revenue bar chart
 ├── backup.js                     # Admin JSON snapshot export & schema-validated restore
 ├── sw.js                         # PWA Service Worker for offline shell caching
@@ -74,6 +79,9 @@ curd/
 ├── server.mjs                    # Zero-dependency Node static & JSON API server
 ├── tests.html                    # Browser-based QA & unit verification suite
 ├── tests.js                      # Assertions for pricing, promos, auth, env & routing
+├── tests/
+│   ├── core.test.mjs             # Node built-in unit tests (node --test)
+│   └── api.test.mjs              # Node HTTP REST API integration tests
 ├── scripts/
 │   ├── sync-env.mjs              # Node script to regenerate env.config.js from .env
 │   └── smoke-test.mjs            # End-to-end JS syntax, HTML & API smoke runner

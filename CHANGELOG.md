@@ -2,6 +2,14 @@
 
 All notable changes to the **Kumbha Dahi** web platform are documented in this file.
 
+## [1.8.0] - 2026-12-13
+### Added
+- **Node Test Suite (`tests/core.test.mjs`, `tests/api.test.mjs`, `npm test`):** Automated unit & HTTP API integration tests running in CI alongside `npm run smoke`.
+- **Dairy Farm Procurement (`suppliers.js`, `admin.html`):** Tracks Gir & Sahiwal milk intake lots, fat %, temperature, and QC Pass/Hold toggles.
+- **Printable Matka Belly Labels & Dawn Notifications (`stickers.js`, `notifications.js`, `print.css`):** Generates printable belly stickers from active orders and copyable SMS/WhatsApp stage updates.
+- **Customer Clay-Care Guide & Personal CSV Export (`care-guide.js`, `customer.html`):** Interactive terracotta care accordion and personal order CSV export.
+- **Keyboard Shortcuts & Accessibility (`shortcuts.js`, `index.html`, `styles.css`):** Added `/`, `B`, `T`, `?`, `Esc` shortcuts modal and `:focus-visible` outlines.
+
 ## [1.7.0] - 2026-12-13
 ### Added
 - **Customer Referral Program (`referrals.js`, `customer.html`, `app.js`):** Deterministic `KUMBHA-XXXX` invite codes, clipboard share helper, and ₹25 referral discount in storefront checkout.
